@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Dosage Form Quiz · Lecture 2</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--a:#22d3ee;--b:#8b5cf6;--c:#f472b6;--ok:#34d399;--no:#fb7185;--bg:#0b1020;--t:#e8ecff;--m:#9aa5cf}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:var(--b);top:-120px;left:-100px}
+.o2{width:380px;height:380px;background:var(--a);bottom:-120px;right:-80px;animation-delay:-5s}
+.o3{width:260px;height:260px;background:var(--c);top:45%;left:55%;opacity:.25;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,40px) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.screen{display:none;animation:in .5s ease}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;padding:28px}
+/* cover */
+.cover{text-align:center;padding:48px 24px}
+.flask{font-size:76px;filter:drop-shadow(0 0 24px var(--a));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.tag{display:inline-block;margin-top:18px;padding:6px 16px;border-radius:99px;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,var(--b),var(--c));font-weight:700}
+h1{font-size:clamp(38px,9vw,66px);line-height:1.05;margin:18px 0 10px;font-weight:900;background:linear-gradient(100deg,var(--a),var(--b) 50%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--m)}.sub b{color:var(--t)}
+.stats{display:flex;gap:12px;justify-content:center;margin:30px 0;flex-wrap:wrap}
+.st{padding:14px 22px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.st b{display:block;font-size:26px;color:var(--a)}.st span{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:1px}
+.btn{cursor:pointer;border:0;color:#fff;font-size:18px;font-weight:700;padding:15px 40px;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 10px 30px rgba(139,92,246,.45);transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn.alt{background:rgba(255,255,255,.12);box-shadow:none}
+.topics{margin-top:26px;font-size:13px;color:var(--m)}
+/* quiz */
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--c));transition:width .5s}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--m);margin:10px 2px 18px}
+.top b{color:var(--t)}
+.qn{font-size:13px;letter-spacing:2px;color:var(--a);font-weight:700;text-transform:uppercase}
+.q{font-size:clamp(18px,3.8vw,22px);line-height:1.5;font-weight:600;margin:10px 0 22px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;color:var(--t);font-size:16px;line-height:1.45;padding:14px 16px;margin-bottom:11px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);transition:.18s;font-family:inherit}
+.opt:hover:not(:disabled){transform:translateX(5px);border-color:var(--a);background:rgba(34,211,238,.1)}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.12)}
+.opt.ok{border-color:var(--ok);background:rgba(52,211,153,.16)}.opt.ok .l{background:var(--ok);color:#042}
+.opt.no{border-color:var(--no);background:rgba(251,113,133,.16);animation:sh .4s}.opt.no .l{background:var(--no);color:#400}
+.opt:disabled{cursor:default}.opt.dim{opacity:.5}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{display:none;margin-top:14px;padding:16px 18px;border-radius:16px;border-left:5px solid var(--ok);background:rgba(52,211,153,.1);line-height:1.55;font-size:15px}
+.fb.bad{border-color:var(--no);background:rgba(251,113,133,.1)}.fb b{display:block;margin-bottom:4px}
+.nx{display:none;margin:20px 0 0 auto}
+/* result */
+.res{text-align:center}
+.ring{--p:0;width:190px;height:190px;border-radius:50%;margin:10px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--a),var(--b),var(--c) calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.ring div{width:156px;height:156px;border-radius:50%;background:#10172e;display:grid;place-items:center;font-size:46px;font-weight:900}
+.ring small{font-size:15px;color:var(--m);display:block;font-weight:500}
+.msg{font-size:22px;font-weight:700;margin-bottom:6px}
+.rv{text-align:left;margin-top:26px}.rv h3{margin-bottom:10px}
+.ri{padding:12px 14px;margin-bottom:9px;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px;line-height:1.5}
+.ri em{color:var(--ok);font-style:normal;font-weight:700}.ri s{color:var(--no)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+</style><style id="portal-compat">html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#portal-back-link:hover{opacity:.92;transform:translateY(-1px)}@media(max-width:480px){#portal-back-link{padding:6px 11px;font-size:12px}}</style>
+</head><body>
+<a href="../index.html" id="portal-back-link" style="position:fixed;top:max(12px,env(safe-area-inset-top,12px));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(10,16,32,0.72);color:#f1f5ff;border:1px solid rgba(255,255,255,0.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.22);-webkit-tap-highlight-color:transparent;">← All Quizzes</a>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap">
+
+<section id="cover" class="screen on"><div class="glass cover">
+<div class="flask">⚗️</div><div class="tag">Pharmaceutics · Practice Exam</div>
+<h1>Dosage Form Quiz</h1>
+<div class="sub">On <b>Lecture 2</b> — Pharmaceutical Solutions (Disperse Systems)</div>
+<div class="stats"><div class="st"><b>30</b><span>MCQs</span></div><div class="st"><b>4</b><span>Options</span></div><div class="st"><b>Instant</b><span>Feedback</span></div></div>
+<button class="btn" onclick="start()">Start Quiz →</button>
+<div class="topics">pH &amp; ionization · Cosolvency · Surfactants &amp; micelles · Iodophores · Disinfectant solutions</div>
+</div></section>
+
+<section id="quiz" class="screen"><div class="glass">
+<div class="bar"><i id="pb"></i></div>
+<div class="top"><span>Question <b id="cur">1</b> / 30</span><span>Score <b id="sc">0</b></span></div>
+<div class="qn" id="qn"></div><div class="q" id="q"></div>
+<div id="opts"></div><div class="fb" id="fb"></div>
+<button class="btn nx" id="nx" onclick="next()">Next →</button>
+</div></section>
+
+<section id="end" class="screen"><div class="glass res">
+<div class="ring" id="ring"><div><span id="pc">0%<small id="fr"></small></span></div></div>
+<div class="msg" id="msg"></div><div class="sub" id="sm"></div>
+<div class="row"><button class="btn" onclick="start()">Retry ↻</button><button class="btn alt" onclick="go('cover')">Cover</button></div>
+<div class="rv" id="rv"></div>
+</div></section>
+</div>
+
+<script>
+// [question, [A,B,C,D], correct index, explanation]
+const Q=[
+["Within a chemically related series of therapeutic agents, how does the aqueous solubility generally correlate with the melting point of the compounds?",["Solubilities are directly proportional to their melting points.","Solubilities are completely independent of crystal melting points.","Solubilities are inversely related to their melting points.","Solubilities increase exponentially as the melting point rises."],2,"Solubilities of a chemically related series of therapeutic agents are inversely related to their melting points."],
+["Which of the following chemical substituent groups, when attached to a therapeutic agent, will increase its aqueous solubility compared to lipophilic groups?",["Hydroxyl (—OH), carboxylate (—COO⁻), or ammonium ions","Methyl (—CH₃), ethyl (—C₂H₅), or ethoxy groups","Aromatic chlorine and long-chain aliphatic alkyl chains","Saturated hydrocarbon rings and halogen atoms"],0,"Hydroxyl, carboxyl and ammonium ions are hydrophilic and increase aqueous solubility."],
+["Which group consists exclusively of lipophilic substituent groups that reduce the aqueous solubility of a therapeutic drug molecule?",["Methyl, ethyl, ethoxy, and chlorine groups","Ammonium, hydroxyl, and carboxyl groups","Carboxylate, primary alcohol, and quaternary amine groups","Phenolic hydroxyl, sulfonate, and phosphate groups"],0,"Methyl, ethyl, ethoxy and chlorine groups are lipophilic substituents that reduce aqueous solubility."],
+["For the vast majority of therapeutic agents that are organic weak acids or weak bases, what is the fundamental effect of ionization on aqueous solubility?",["Solubility decreases proportionally as the degree of ionization increases.","Solubility is completely independent of the ionization state of the drug.","Ionization reduces solubility by promoting micellar entrapment.","Solubility increases as the degree of ionization increases."],3,"For weak acids and bases, aqueous solubility increases as the degree of ionization increases."],
+["In formulation terms, how does the aqueous solubility of an acidic drug behave relative to the solution pH and its pKa?",["Solubility increases when the pH is lowered below its pKa.","Solubility increases when the pH is raised above its pKa.","Solubility is maximized when the pH is kept at least three units below its pKa.","Solubility remains constant across all pH values above and below its pKa."],1,"Acidic compounds become more soluble as pH is raised above their pKa, because ionization is higher."],
+["To enhance the aqueous solubility of a therapeutic agent that is a weak base, how should the pH of the formulation vehicle be adjusted?",["Increased significantly above its pKa.","Maintained in a strongly alkaline range above pH 10.","Lowered below its pKa.","Neutralized with strong sodium hydroxide solution."],2,"The solubility of basic compounds increases as the solution pH is lowered below their pKa."],
+["According to pharmaceutical classification, which of the following therapeutic agents is classified as a weak base?",["Phenobarbital","Sulfadiazine","Pentobarbital","Atropine"],3,"Atropine is an alkaloid, which is classified as a weak base; barbiturates and sulfonamides are weak acids."],
+["Which of the following pairs of pharmaceutical agents are classified as organic weak acids whose aqueous solubility improves in alkaline solutions?",["Morphine and cocaine","Phenobarbital and sulfadiazine","Diphenhydramine and tripelennamine","Procaine and tetracaine"],1,"Barbiturates (phenobarbital, pentobarbital) and sulfonamides (sulfadiazine, sulfacetamide) are weak acids."],
+["Weak bases such as alkaloids and local anesthetics have low intrinsic water solubility, but form water-soluble salts in dilute solutions of:",["Acids (forming hydrochloride and sulfate salts)","Strong bases (forming sodium salts upon reaction with NaOH)","Non-polar oils (such as castor oil)","Concentrated sugar syrups"],0,"Weak bases dissolve in dilute acids by forming water-soluble salts such as hydrochlorides and sulfates."],
+["Organic medicinals that are weak acids, such as phenobarbital and sulfadiazine, form water-soluble salts upon reaction with:",["Dilute sulfuric acid","Hydrochloric acid","Sodium hydroxide in basic solution","Dilute solutions of organic acids"],2,"Weak acids form water-soluble salts (e.g., phenobarbital sodium, sulfadiazine sodium) with bases such as NaOH."],
+["When modifying the formulation pH to optimize drug solubility, the chosen pH must be verified to ensure it does NOT:",["Lower the melting point of the crystalline powder.","Increase the critical micelle concentration of nonionic surfactants.","Alter colors, preservative activity, flavor, chemical stability, or bioavailability.","React with castor oil to form insoluble potassium ricinoleate."],2,"The chosen pH must not alter colors, preservative activity or flavor, compromise chemical stability, or alter bioavailability."],
+["What is the generally acceptable pH range for pharmaceutical solution formulations intended for oral administration?",["1.5 to 3.5 pH units","5 to 8 pH units","8.5 to 11.5 pH units","2.0 to 4.0 pH units"],1,"The acceptable pH range for oral pharmaceutical solutions is 5 to 8."],
+["Why must the pH of subcutaneous, intramuscular, and intraspinal injections be controlled more rigorously than intravenous injections?",["Because these injection sites exhibit a much higher dielectric constant than blood.","Because these tissues immediately neutralize any administered acidic or basic vehicle.","Because they require high concentrations of nonionic surfactants to remain stable.","Because the solutions will not be rapidly diluted after administration, risking pain, irritation, and tissue damage."],3,"These injections are not rapidly diluted after administration, so pH extremes cause pain, irritation and tissue damage."],
+["In pharmaceutical solution formulations, control of pH is typically achieved by using a buffer that:",["Does not adversely affect the solubility of the therapeutic agent","Drastically reduces the dielectric constant of the vehicle below 25","Precipitates the un-ionized fraction of the drug","Promotes the formation of mixed micelles with cosolvents"],0,"pH control is achieved with a buffer that does not adversely affect drug solubility."],
+["How does the addition of a water-miscible cosolvent improve the aqueous solubility of a weak electrolyte or non-polar compound?",["By increasing the surface tension of water to promote micelle formation.","By completely ionizing non-polar functional groups.","By altering the polarity of the solvent system.","By reacting covalently with the drug to form a soluble prodrug."],2,"Cosolvents improve solubility by altering the polarity of the aqueous solvent system."],
+["In mixed solvent systems employing cosolvents, what unique phenomenon is often observed regarding drug solubility?",["The solubility is always equal to the exact arithmetic mean of the two individual solvents.","The solubility in the mixed system is often greater than can be predicted from the drug's solubility in each individual solvent.","The drug's solubility decreases linearly as the cosolvent proportion increases.","The drug becomes completely insoluble once the cosolvent concentration exceeds 5% v/v."],1,"In mixed cosolvent systems, solubility is frequently higher than predicted from the solubility in each individual solvent."],
+["Ideally, suitable pharmaceutical cosolvent blends designed to enhance drug solubility should possess values of dielectric constant between:",["1 and 10","10 and 20","15 and 24","25 and 80"],3,"Ideal pharmaceutical cosolvent blends have dielectric constants between 25 and 80."],
+["Which vehicle combination is recognized as the most widely used cosolvent system covering the ideal dielectric constant range of 25 to 80?",["Water / ethanol blend","Glycerol / chloroform blend","Propylene glycol / mineral oil blend","Isopropyl alcohol / benzene blend"],0,"A water/ethanol blend is the most widely used cosolvent system spanning the 25–80 range."],
+["In addition to ethanol, which group represents water-miscible cosolvents suitable for pharmaceutical solutions?",["Chloroform, ether, and cyclohexane","Sorbitol, glycerol, propylene glycol, and syrup","Mineral oil, castor oil, and liquid petrolatum","Benzene, toluene, and pine oil"],1,"Sorbitol, glycerol, propylene glycol and syrup are recognized water-miscible cosolvents."],
+["A blend of propylene glycol and water is specifically employed in pharmaceutical formulation to improve the solubility of:",["Paracetamol","Betamethasone valerate","Co-trimoxazole (trimethoprim/sulfamethoxazole, 1:5 mix)","Phenobarbital sodium"],2,"Propylene glycol/water is used to dissolve co-trimoxazole (trimethoprim/sulfamethoxazole, 1:5)."],
+["Paracetamol is formulated as a clear oral elixir through cosolvency by combining water with which trio of vehicles?",["Castor oil, terpineol, and potassium hydroxide","Isopropyl alcohol, acetone, and sorbitol","Macrogol ether, lecithin, and glycolic acid","Alcohol, propylene glycol, and syrup"],3,"Paracetamol elixir uses alcohol, propylene glycol and syrup."],
+["For external application to the scalp, betamethasone valerate is commercially available dissolved in which solvent mixture?",["Water / isopropyl alcohol mixture","Water / glycerol mixture","Propylene glycol / liquid paraffin mixture","Ethanol / pine oil mixture"],0,"Betamethasone valerate scalp application is a solution in a water/isopropyl alcohol mixture."],
+["During surfactant-mediated solubilization in aqueous systems, where do poorly soluble, non-polar drug molecules reside?",["In the bulk aqueous phase surrounding the micelles","Adsorbed strictly onto the hydrophilic surface heads","Precipitated at the container bottom as a microfine suspension","In the interior of the micelle, which consists of the lipophilic hydrocarbon moiety"],3,"Non-polar molecules dissolve in the micelle interior, which is the lipophilic hydrocarbon moiety."],
+["When using surfactants for drug solubilization, why must the quantity of surfactant be carefully controlled rather than added in large excess?",["Excess surfactant converts non-polar drugs into weak electrolytes.","Excess surfactant increases formulation cost, risks toxicity, and may reduce bioavailability if the drug is strongly adsorbed within micelles.","Excess surfactant raises the dielectric constant of the system above 100.","Excess surfactant causes rapid sublimation of volatile active ingredients."],1,"Excess surfactant increases cost, introduces toxicity/irritancy, and can lower bioavailability through excessive micellar entrapment."],
+["What is the primary physical stability risk if an insufficient amount of surfactant is incorporated into a solubilized formulation?",["Permanent chemical oxidation of the cosolvent vehicle","Extreme lowering of formulation pH below 2.0","Incomplete drug solubilization, or precipitation upon storage or product dilution","Rapid corrosion of surgical instruments upon contact"],2,"Insufficient surfactant leads to incomplete dissolution or precipitation during storage or on dilution."],
+["Which category of surfactants is considered particularly valuable as pharmaceutical solubilizing agents based on their Hydrophilic-Lipophilic Balance (HLB)?",["Hydrophilic surfactants possessing HLB values above 15","Lipophilic surfactants possessing HLB values between 1 and 3","Antifoaming agents possessing HLB values between 3 and 6","Water-in-oil emulsifiers possessing HLB values between 4 and 8"],0,"Hydrophilic surfactants with HLB > 15 are particularly valuable solubilizing agents."],
+["Compared to ionic surfactants, nonionic surfactants are advantageous in solubilization because they are generally less toxic and exhibit:",["Higher volatility and lower boiling points","Higher dielectric constants above 80","Higher critical micelle concentrations (CMC), requiring larger amounts of surfactant","Lower critical micelle concentrations (CMC), requiring lower concentrations to solubilize the same quantity of hydrophobic drug"],3,"Nonionic surfactants have a lower CMC than ionic ones, so less is needed to solubilize the same drug quantity, and they are less toxic."],
+["Fat-soluble phytomenadione (vitamin K1) is solubilized using polysorbates (Tweens) for aqueous co-formulation. For parenteral administration of fat-soluble vitamins, what mixed micelle system is employed?",["Propylene glycol and simple syrup","A mixture of glycolic acid (hydroxyacetic acid) and lecithin","Cetomacrogol and potassium ricinoleate","Ethanol and terpineol"],1,"Parenteral fat-soluble vitamins use a mixed micelle system of glycolic acid (hydroxyacetic acid) and lecithin."],
+["Iodophores are disinfectant complexes of iodine solubilized with macrogol ethers (nonionic surfactants). Which of the following is an established advantage of iodophores over simple iodine solutions?",["Accelerated evaporation and rapid sublimation of elemental iodine","Increased corrosiveness toward stainless steel surgical instruments","Improved chemical stability, reduced sublimation loss, and less corrosion of surgical instruments","Lower aqueous solubility that promotes immediate precipitation"],2,"Iodophores show improved chemical stability, reduced sublimation loss and reduced corrosion of surgical instruments."],
+["In the formulation of a 5% chloroxylenol solution combining solubilization and cosolvency, which surfactant and cosolvent components are used?",["Potassium ricinoleate soap (formed in situ from KOH and castor oil) with ethanol and terpineol cosolvents","Potassium oleate soap with propylene glycol and glycerol cosolvents","Cetomacrogol surfactant with isopropyl alcohol cosolvent","Polysorbate 80 surfactant with simple syrup and water cosolvents"],0,"The 5% chloroxylenol solution uses potassium ricinoleate soap (formed in situ from KOH and castor oil) with ethanol and terpineol as cosolvents."]
+];
+const $=id=>document.getElementById(id),L="ABCD";
+let i=0,s=0,done=false,miss=[];
+function go(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(id).classList.add('on');scrollTo(0,0)}
+function start(){i=0;s=0;miss=[];go('quiz');show()}
+function show(){done=false;const d=Q[i];
+$('cur').textContent=i+1;$('sc').textContent=s;$('pb').style.width=(i/Q.length*100)+'%';
+$('qn').textContent='Question '+(i+1);$('q').textContent=d[0];
+$('opts').innerHTML=d[1].map((t,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${t}</span></button>`).join('');
+$('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+$('fb').style.display='none';$('nx').style.display='none';
+$('nx').textContent=i==Q.length-1?'See Results ✓':'Next →'}
+function pick(k){if(done)return;done=true;const d=Q[i],ok=k==d[2];
+document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j==d[2])b.classList.add('ok');else if(j==k)b.classList.add('no');else b.classList.add('dim')});
+if(ok)s++;else miss.push([i,k]);$('sc').textContent=s;
+const f=$('fb');f.className='fb'+(ok?'':' bad');f.style.display='block';
+f.innerHTML=`<b>${ok?'✅ Correct!':'❌ Incorrect — correct answer: '+L[d[2]]}</b>${d[3]}`;
+$('nx').style.display='block';$('nx').focus()}
+function next(){i++;i<Q.length?show():finish()}
+function finish(){go('end');const p=Math.round(s/Q.length*100);
+$('pb').style.width='100%';$('ring').style.setProperty('--p',p);
+$('pc').innerHTML=p+'%<small>'+s+' / '+Q.length+'</small>';
+const m=p>=90?['🏆 Outstanding!','Exam-ready mastery of Lecture 2.']:p>=75?['🌟 Excellent work!','Strong command — polish the few misses.']:p>=60?['👍 Good progress','Review the explanations below and retry.']:['📚 Keep going','Revisit the lecture, then try again.'];
+$('msg').textContent=m[0];$('sm').textContent=m[1];
+$('rv').innerHTML=miss.length?'<h3>Review your mistakes ('+miss.length+')</h3>'+miss.map(([q,k])=>`<div class="ri"><b>Q${q+1}.</b> ${Q[q][0]}<br><s>Your answer: ${L[k]}) ${Q[q][1][k]}</s><br><em>Correct: ${L[Q[q][2]]}) ${Q[q][1][Q[q][2]]}</em><br>${Q[q][3]}</div>`).join(''):'<h3>🎉 Perfect score — no mistakes to review!</h3>'}
+document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))return;
+const k=L.indexOf(e.key.toUpperCase());if(k>-1&&e.key.length==1)pick(k);else if(e.key=='Enter'&&done){e.preventDefault();next()}});
+</script></body></html>

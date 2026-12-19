@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elite Examination MCQ Bank – Emulsions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#070a16; --card:rgba(255,255,255,.055); --card-b:rgba(255,255,255,.12);
+  --text:#eef1ff; --muted:#9aa3c7; --gold:#f5c76b; --violet:#8b7bff; --cyan:#4fe0ff;
+  --ok:#34e0a1; --bad:#ff5d7a;
+  --grad:linear-gradient(135deg,#8b7bff 0%,#4fe0ff 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 18s ease-in-out infinite}
+.o1{width:520px;height:520px;background:#5b4bff;top:-140px;left:-120px}
+.o2{width:460px;height:460px;background:#00b7d8;bottom:-160px;right:-100px;animation-delay:-6s}
+.o3{width:340px;height:340px;background:#d4a53a;top:45%;left:55%;opacity:.28;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.1)}66%{transform:translate(-50px,50px) scale(.95)}}
+.bubbles span{position:absolute;bottom:-60px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),rgba(255,255,255,.02));animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120vh) translateX(30px);opacity:0}}
+.screen{position:relative;z-index:1;min-height:100vh;display:none;padding:28px 18px;align-items:center;justify-content:center}
+.screen.active{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* COVER */
+.cover{text-align:center;max-width:760px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border:1px solid var(--card-b);background:var(--card);backdrop-filter:blur(14px);border-radius:999px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.flask{width:110px;height:110px;margin:34px auto 6px;filter:drop-shadow(0 0 34px rgba(139,123,255,.6));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h1.title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(40px,8vw,84px);line-height:1.02;letter-spacing:-.01em;margin:14px 0 18px;background:linear-gradient(120deg,#fff 10%,#c9c2ff 45%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:clamp(15px,2.2vw,19px);margin-bottom:40px}
+.sub b{color:var(--text);font-weight:600}
+.btn{cursor:pointer;border:0;font-family:inherit;font-weight:700;font-size:17px;color:#0a0d1e;background:var(--grad);padding:19px 52px;border-radius:999px;letter-spacing:.04em;position:relative;box-shadow:0 14px 44px -8px rgba(100,130,255,.7);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 54px -8px rgba(100,160,255,.9)}
+.btn:active{transform:scale(.98)}
+.btn::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(139,123,255,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--card-b);box-shadow:none;padding:15px 34px;font-size:15px;backdrop-filter:blur(12px)}
+.btn.ghost::after{display:none}
+.btn.small{padding:15px 38px;font-size:15px}
+.btn.small::after{display:none}
+
+/* QUIZ */
+.quiz{width:100%;max-width:820px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.chip{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:7px 14px;border:1px solid rgba(245,199,107,.35);border-radius:999px;background:rgba(245,199,107,.08)}
+.stats{display:flex;gap:10px;font-size:13px;color:var(--muted);font-weight:600}
+.stats span{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--card-b)}
+.stats b{color:var(--text)}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(100,160,255,.8)}
+.qcard{background:var(--card);border:1px solid var(--card-b);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.qnum{font-size:13px;color:var(--violet);font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.qtext{font-family:'Playfair Display',serif;font-size:clamp(21px,3.4vw,29px);line-height:1.35;font-weight:600;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:16px;align-items:center;text-align:left;width:100%;cursor:pointer;font-family:inherit;font-size:16px;line-height:1.45;color:var(--text);background:rgba(255,255,255,.04);border:1.5px solid var(--card-b);border-radius:18px;padding:16px 18px;transition:all .25s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
+.opt .L{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.08);transition:.25s}
+.opt:hover:not(.lock){transform:translateX(6px);border-color:var(--violet);background:rgba(139,123,255,.12)}
+.opt:hover:not(.lock) .L{background:var(--violet);color:#0a0d1e}
+.opt.lock{cursor:default}
+.opt.correct{border-color:var(--ok);background:rgba(52,224,161,.13)}
+.opt.correct .L{background:var(--ok);color:#06251a}
+.opt.wrong{border-color:var(--bad);background:rgba(255,93,122,.13);animation:shake .45s}
+.opt.wrong .L{background:var(--bad);color:#2b0610}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{display:none;margin-top:22px;padding:20px 22px;border-radius:18px;border:1px solid var(--card-b);background:rgba(0,0,0,.25);animation:fade .5s}
+.fb.show{display:block}
+.fb.ok{border-color:rgba(52,224,161,.5)}.fb.no{border-color:rgba(255,93,122,.5)}
+.fb h4{font-size:15px;margin-bottom:8px;letter-spacing:.04em}
+.fb.ok h4{color:var(--ok)}.fb.no h4{color:var(--bad)}
+.fb p{color:#cdd3f3;font-size:15px;line-height:1.6}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.hint{font-size:12px;color:var(--muted)}
+.nav .btn{visibility:hidden}.nav .btn.show{visibility:visible}
+
+/* RESULT */
+.result{width:100%;max-width:820px;text-align:center}
+.ring{width:210px;height:210px;margin:10px auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:54px;font-weight:800}
+.ring .num small{display:block;font-family:'Inter';font-size:13px;color:var(--muted);font-weight:500;margin-top:-6px;letter-spacing:.12em}
+.verdict{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,42px);font-weight:800;margin-bottom:8px}
+.vmsg{color:var(--muted);margin-bottom:28px;font-size:16px}
+.secs{display:grid;gap:12px;text-align:left;margin-bottom:26px}
+.sec{background:var(--card);border:1px solid var(--card-b);border-radius:16px;padding:14px 18px}
+.sec .r{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9px;font-weight:600;gap:10px}
+.sec .r em{font-style:normal;color:var(--gold)}
+.sec .b{height:7px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.sec .b i{display:block;height:100%;background:var(--grad);border-radius:9px;transition:width 1s}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.review{text-align:left;display:none}
+.review.show{display:block}
+.review h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:16px}
+.ri{background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.ri .q{font-weight:600;margin-bottom:10px;line-height:1.5}
+.ri .y{color:var(--bad);font-size:14px;margin-bottom:4px}
+.ri .c{color:var(--ok);font-size:14px;margin-bottom:8px}
+.ri .e{color:#cdd3f3;font-size:14px;line-height:1.55}
+.perfect{color:var(--ok);text-align:center;padding:18px}
+@media(max-width:520px){.opt{padding:13px 14px;font-size:15px}.opt .L{width:34px;height:34px}.hint{display:none}}
+</style>
+<style id="portal-compat">html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#portal-back-link:hover{opacity:.92;transform:translateY(-1px)}@media(max-width:480px){#portal-back-link{padding:6px 11px;font-size:12px}}</style>
+</head>
+<body>
+<a href="../index.html" id="portal-back-link" style="position:fixed;top:max(12px,env(safe-area-inset-top,12px));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(10,16,32,0.72);color:#f1f5ff;border:1px solid rgba(255,255,255,0.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.22);-webkit-tap-highlight-color:transparent;">← All Quizzes</a>
+<div class="bg">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="bubbles" id="bubbles"></div>
+</div>
+
+<!-- COVER -->
+<section class="screen active" id="cover">
+  <div class="cover">
+    <div class="badge">Pharmaceutics I</div>
+    <svg class="flask" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#4fe0ff"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c76b"/><stop offset="1" stop-color="#e59f2e"/></linearGradient>
+      </defs>
+      <path d="M46 14h28M52 14v30L22 96a10 10 0 0 0 9 15h58a10 10 0 0 0 9-15L68 44V14" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M33 80c10-6 18 6 28 0s18-6 26 0l8 14a6 6 0 0 1-5 9H30a6 6 0 0 1-5-9z" fill="url(#g1)" opacity=".5"/>
+      <circle cx="50" cy="90" r="5" fill="url(#g2)"/><circle cx="68" cy="96" r="7" fill="url(#g2)"/><circle cx="82" cy="88" r="4" fill="url(#g2)"/><circle cx="60" cy="78" r="3.5" fill="url(#g2)"/>
+    </svg>
+    <h1 class="title">Elite Examination<br>MCQ Bank</h1>
+    <p class="sub"><b>Emulsions</b> &nbsp;·&nbsp; 45 questions &nbsp;·&nbsp; 5 sections</p>
+    <button class="btn" id="startBtn">Start Quiz</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="quiz">
+  <div class="quiz">
+    <div class="top">
+      <div class="chip" id="secChip"></div>
+      <div class="stats"><span>Score <b id="sc">0</b></span><span><b id="cur">1</b> / <b id="tot">45</b></span></div>
+    </div>
+    <div class="bar"><i id="pb"></i></div>
+    <div class="qcard">
+      <div class="qnum" id="qn"></div>
+      <div class="qtext" id="qt"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"><h4 id="fbh"></h4><p id="fbp"></p></div>
+    </div>
+    <div class="nav">
+      <span class="hint">Tip: press A–D to answer, Enter for next</span>
+      <button class="btn small" id="nextBtn">Next Question →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="result">
+  <div class="result">
+    <div class="badge">Your Result</div>
+    <div class="ring">
+      <svg width="210" height="210" viewBox="0 0 210 210">
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#4fe0ff"/></linearGradient></defs>
+        <circle cx="105" cy="105" r="92" stroke="rgba(255,255,255,.09)" stroke-width="14" fill="none"/>
+        <circle id="rc" cx="105" cy="105" r="92" stroke="url(#rg)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
+      </svg>
+      <div class="num"><div><span id="rs">0</span><small id="rsm">/ 45</small></div></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="vmsg" id="vmsg"></p>
+    <div class="secs" id="secs"></div>
+    <div class="acts">
+      <button class="btn small" id="retry">Try Again</button>
+      <button class="btn ghost" id="revBtn">Review Mistakes</button>
+      <button class="btn ghost" id="home">Back to Cover</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</section>
+
+<script>
+const SECTIONS=["Section I · Emulsifying Agents","Section II · Identification of Emulsion Type","Section III · Formulation Additives","Section IV · Physical Stability of Emulsions","Section V · Cracking & Irreversible Instability"];
+// s = section index, a = correct option index (0=A)
+const Q=[
+{s:0,q:"Which of the following is a major disadvantage of naturally occurring emulsifying agents?",o:["They are always insoluble in both phases.","They show batch-to-batch variation in composition.","They cannot produce oil-in-water emulsions.","They are chemically incompatible with all preservatives."],a:1,e:"Natural emulsifying agents may vary in composition between batches, resulting in variations in their emulsifying properties."},
+{s:0,q:"Natural emulsifying agents are generally less suitable for manufacturing products requiring a long shelf-life because they:",o:["Increase the evaporation rate of water.","Prevent the formation of an interfacial film.","Are susceptible to bacterial growth and compositional variation.","Always cause phase inversion during storage."],a:2,e:"Susceptibility to bacterial growth and compositional variation are the two principal disadvantages of natural emulgents identified in the lecture."},
+{s:0,q:"Which of the following is an example of a natural emulsifying agent mentioned in the lecture?",o:["Acacia","Methylcellulose","Bentonite","Silica gel"],a:0,e:"Acacia is the example of a natural emulsifying agent explicitly mentioned."},
+{s:0,q:"Natural emulsifying agents are particularly suitable for:",o:["Products requiring several years of storage.","Sterile preparations exclusively.","Products intended for prolonged storage at high temperatures.","Extemporaneously prepared emulsions intended for use within a few days."],a:3,e:"Natural emulgents are more appropriate for preparations intended to be used within a few days of manufacture rather than products requiring a long shelf-life."},
+{s:0,q:"The development of semisynthetic emulsifying agents is primarily intended to:",o:["Increase the susceptibility of emulsions to microbial growth.","Reduce the problems associated with natural emulsifying agents.","Eliminate the need for an oil phase.","Promote the complete coalescence of dispersed droplets."],a:1,e:"Semisynthetic derivatives were developed to reduce the disadvantages associated with natural materials."},
+{s:0,q:"Which of the following is a semisynthetic emulsifying agent?",o:["Acacia","Veegum","Methylcellulose","Magnesium oxide"],a:2,e:"Methylcellulose and carmellose (carboxymethylcellulose) are examples of semisynthetic emulgents."},
+{s:0,q:"Methylcellulose is specifically mentioned in the lecture as a stabilizer for:",o:["Liquid Paraffin Oral Emulsion.","Aqueous glycerol solution.","Oil-soluble antioxidant preparations.","Bentonite suspension."],a:0,e:"The lecture specifically identifies methylcellulose as a stabilizer for Liquid Paraffin Oral Emulsion."},
+{s:0,q:"Finely divided solid emulsifying agents are characterized by being:",o:["Soluble in water and possessing a small surface area.","Soluble in oil and possessing a small surface area.","Soluble in both phases and possessing a large surface area.","Insoluble in water and possessing a large surface area."],a:3,e:"Insolubility in water and a large surface area are the two defining characteristics of the finely divided solids described in the lecture."},
+{s:0,q:"Which of the following contains only examples of finely divided solid emulsifying agents listed in the lecture?",o:["Acacia, methylcellulose and glycerol.","Veegum, bentonite and silica gel.","Propylene glycol, PEG and acacia.","BHA, BHT and tocopherol."],a:1,e:"Veegum, bentonite and silica gel are finely divided solids. Other listed examples include magnesium oxide and magnesium hydroxide."},
+{s:0,q:"A finely divided solid emulsifying agent that is easily wetted by water will generally produce:",o:["W/O emulsion.","A multiple emulsion.","O/W emulsion.","Phase separation."],a:2,e:"A powder preferentially wetted by water produces an oil-in-water (O/W) emulsion. Key distinction: water-wettable powder → O/W; oil-wettable powder → W/O."},
+{s:0,q:"If a finely divided solid is preferentially wetted by oil, the expected emulsion type is:",o:["O/W.","W/O.","Aqueous solution.","Multiple O/W emulsion."],a:1,e:"Oil-wettable finely divided solids favor water-in-oil (W/O) emulsions."},
+
+{s:1,q:"Which statement correctly describes the electrical conductivity test?",o:["O/W emulsions conduct electricity, whereas W/O emulsions generally do not.","W/O emulsions conduct electricity, whereas O/W emulsions do not.","Both types conduct electricity equally because both contain water.","Neither type conducts electricity because both contain oil."],a:0,e:"In O/W emulsions, water forms the continuous phase and provides electrical conductivity; W/O emulsions generally do not conduct."},
+{s:1,q:"The principle underlying the electrical conductivity test is that:",o:["Oil and water are both good electrical conductors.","Oil conducts electricity better than water.","The dispersed phase is always responsible for electrical conductivity.","Water conducts an electric current, whereas oils do not."],a:3,e:"This is the fundamental principle behind the electrical conductivity test."},
+{s:1,q:"An unknown emulsion is mixed with water. It becomes uniformly diluted without phase separation. This observation indicates that the emulsion is most likely:",o:["W/O.","O/W.","A cracked emulsion.","An emulsion undergoing coalescence."],a:1,e:"Water can dilute an O/W emulsion because water is already its external phase."},
+{s:1,q:"When water is added to a W/O emulsion, the expected result according to the dilution test is:",o:["Uniform dilution without any change.","Formation of a more stable W/O emulsion.","Phase separation because water is not the external phase.","Conversion into an O/W emulsion immediately."],a:2,e:"Water cannot normally dilute a W/O emulsion because oil is its continuous phase."},
+{s:1,q:"The dye solubility test for identifying an emulsion type is based on the fact that:",o:["Water-soluble dyes disperse in the aqueous phase, while oil-soluble dyes disperse in the oil phase.","Both dyes always accumulate at the oil-water interface.","Water-soluble dyes dissolve exclusively in the oil phase.","Oil-soluble dyes always identify the continuous aqueous phase."],a:0,e:"The distribution of the dye indicates the phase in which it is soluble."},
+{s:1,q:"A water-soluble dye is added to an unknown emulsion and diffuses uniformly throughout the preparation. Which conclusion is correct?",o:["Oil is the continuous phase.","The preparation is necessarily W/O.","The emulsion has undergone cracking.","Water is the continuous phase, indicating an O/W emulsion."],a:3,e:"Uniform diffusion of a water-soluble dye indicates that the aqueous phase is continuous → O/W."},
+
+{s:2,q:"The primary function of humectants in emulsion formulations is to:",o:["Prevent microbial growth in the aqueous phase.","Reduce water evaporation from the product and from the skin after application.","Prevent oxidation of vegetable oils.","Increase the electrical conductivity of the emulsion."],a:1,e:"Humectants reduce water loss from the packaged product and from the skin following application."},
+{s:2,q:"Which of the following consists entirely of suitable humectants mentioned in the lecture?",o:["BHA, BHT and tocopherol.","Acacia, bentonite and silica gel.","Glycerol, polyethylene glycol and propylene glycol.","Methylparaben, propylparaben and acacia."],a:2,e:"Glycerol, PEG and propylene glycol are all explicitly mentioned as suitable humectants."},
+{s:2,q:"In emulsions and creams, the two major components particularly liable to oxidation are:",o:["The therapeutic agent and the oil selected for the oil phase.","The aqueous phase and the preservative.","The humectant and the external aqueous phase.","The emulsifying agent and the packaging closure exclusively."],a:0,e:"Both the therapeutic agent and the oil phase may undergo oxidation in emulsions and creams."},
+{s:2,q:"Which of the following is especially mentioned as an oil phase component susceptible to oxidation?",o:["Mineral salts.","Polyethylene glycols.","Water.","Vegetable oils."],a:3,e:"Vegetable oils are particularly susceptible to oxidation."},
+{s:2,q:"An antioxidant incorporated into an oral emulsion should ideally be:",o:["Odorous, tasteless and colored.","Odorless, tasteless and colorless.","Odorless, intensely colored and sweet.","Water-insoluble and strongly flavored."],a:1,e:"Odorless, tasteless and colorless are the required characteristics of antioxidants used in oral emulsions."},
+{s:2,q:"Which of the following combinations contains only antioxidants mentioned in the lecture?",o:["Glycerol, PEG and propylene glycol.","Methylparaben, propylparaben and acacia.","BHA, BHT and tocopherol.","Bentonite, Veegum and magnesium hydroxide."],a:2,e:"BHA = butylated hydroxy anisole; BHT = butylated hydroxy toluene; tocopherol = vitamin E."},
+{s:2,q:"The presence of water in emulsions creates a potential formulation problem because water:",o:["Supports microbial growth.","Prevents the action of all emulsifying agents.","Always causes oxidation of the therapeutic agent.","Eliminates the need for preservatives."],a:0,e:"The aqueous phase provides an environment that supports microbial growth."},
+{s:2,q:"Which of the following is NOT mentioned as a possible consequence of microbial growth in emulsions?",o:["Unpleasant odor.","Color change.","Gas production.","Increased physical stability."],a:3,e:"Microbial growth can cause unpleasant odor, color changes, gas production and emulsion breakdown — not increased stability."},
+{s:2,q:"Why must a preservative used in an emulsion possess sufficient water solubility?",o:["Because microbial growth occurs mainly in the oil phase.","Because microbial growth occurs in the aqueous phase, requiring an adequate antimicrobial concentration there.","Because the preservative must dissolve exclusively in the interfacial film.","Because water solubility prevents oxidation of the oil phase."],a:1,e:"Microbial growth occurs in the aqueous phase, so the preservative needs sufficient water solubility to reach the required antimicrobial concentration in that phase."},
+{s:2,q:"Which combination represents the widely used preservative mixture described in the lecture?",o:["Methylparaben 0.02% + propylparaben 0.2%.","Methylparaben 0.2% + glycerol 0.02%.","Methylparaben 0.2% + propylparaben 0.02%.","BHA 0.2% + BHT 0.02%."],a:2,e:"Memorize: Methylparaben 0.2% + Propylparaben 0.02%. Pay close attention to the decimal places."},
+{s:2,q:"The preservative mixture of methylparaben and propylparaben is particularly useful because it produces:",o:["Synergistic preservative action.","Phase inversion.","Increased droplet coalescence.","Reduced aqueous-phase concentration."],a:0,e:"The combination of methylparaben (0.2%) and propylparaben (0.02%) provides synergistic preservative action."},
+
+{s:3,q:"A stable emulsion is defined as one in which:",o:["The dispersed droplets continuously increase in size.","The internal phase separates into two distinct layers.","The dispersed globules retain their initial character and remain uniformly distributed throughout the continuous phase.","The continuous phase changes spontaneously during storage."],a:2,e:"This is the definition of a stable emulsion given in the lecture."},
+{s:3,q:"Creaming is the process in which:",o:["Droplets move downwards because their density exceeds that of the continuous phase.","Droplets move upwards because their density is less than that of the continuous phase.","Two droplets merge to form a single larger droplet.","The internal and external phases exchange their identities."],a:1,e:"Creaming occurs when dispersed droplets are less dense than the continuous phase, so they rise."},
+{s:3,q:"An emulsion exhibits downward movement of its dispersed droplets. The density of the droplets is greater than that of the continuous phase. This phenomenon is known as:",o:["Creaming.","Flocculation.","Coalescence.","Sedimentation."],a:3,e:"Sedimentation occurs when droplets are denser than the continuous phase and move downwards."},
+{s:3,q:"Which statement correctly differentiates flocculation from coalescence?",o:["In flocculation, droplets aggregate but retain their individual integrity; in coalescence, droplets merge into larger droplets.","In flocculation, droplets merge into one larger droplet; in coalescence, they retain their individual integrity.","Both processes involve phase inversion.","Both processes necessarily result in immediate separation into two layers."],a:0,e:"One of the most important distinctions in the lecture: flocculation retains individual droplets; coalescence merges droplets."},
+{s:3,q:"Two or more dispersed droplets stick together to form an aggregate, but each droplet retains its individual integrity. This phenomenon is:",o:["Sedimentation.","Creaming.","Flocculation.","Coalescence."],a:2,e:"Flocculation: droplets aggregate or stick together but retain their individual integrity."},
+{s:3,q:"Which of the following best describes coalescence?",o:["Upward movement of droplets due to density differences.","Merging of two or more droplets to form a single larger droplet.","Downward movement of dispersed droplets.","Change of an O/W emulsion into a W/O emulsion."],a:1,e:"Coalescence involves the actual merging of droplets into a larger one."},
+{s:3,q:"An O/W emulsion changes into a W/O emulsion during storage. This phenomenon is called:",o:["Creaming.","Sedimentation.","Flocculation.","Phase inversion."],a:3,e:"Phase inversion is the conversion of O/W into W/O, or W/O into O/W."},
+
+{s:4,q:"Cracking or breakdown of an emulsion refers to:",o:["Temporary upward movement of dispersed droplets.","Aggregation of droplets while retaining their individual integrity.","Complete coalescence of the internal phase, resulting in separation into two layers.","Reversible enlargement of dispersed droplets."],a:2,e:"Cracking is the complete coalescence of the internal phase, producing two separate layers."},
+{s:4,q:"The fundamental reason why a cracked emulsion cannot be recovered is:",o:["The destruction of the mono/multilayer film at the interface between the droplets and external phase.","The temporary movement of droplets towards the surface.","The increased viscosity of the external phase.","The uniform distribution of the dispersed phase."],a:0,e:"The mono/multilayer film at the droplet–external phase interface is destroyed, so the cracked emulsion cannot be recovered."},
+{s:4,q:"Which of the following represents a possible cause of emulsion cracking?",o:["Appropriate selection of emulsifying agents.","Addition of a suitable humectant.","Uniform distribution of dispersed droplets.","Incorrect selection of emulsifying agents."],a:3,e:"An unsuitable emulsifying agent may produce an interfacial film with insufficient mechanical properties."},
+{s:4,q:"Incorrect selection of an emulsifying agent may cause cracking because it results in:",o:["Excessive water evaporation.","An interfacial film with insufficient mechanical properties.","Increased aqueous-phase electrical conductivity.","Increased solubility of the oil phase in water."],a:1,e:"The interfacial film must have adequate mechanical properties to maintain emulsion stability."},
+{s:4,q:"During formulation, an excipient interacts with and destroys the interfacial film formed by a surface-active agent. This is an example of:",o:["Creaming.","Sedimentation.","Incompatibility between excipients.","Normal emulsion stabilization."],a:2,e:"Excipients must not interact with or destroy the interfacial film formed by surface-active agents."},
+{s:4,q:"A cationic surfactant is added to an emulsion stabilized by an anionic surfactant. Which outcome is most likely according to the lecture?",o:["Increased stability due to identical electrical charges.","Improved humectant action.","Prevention of all microbial growth without affecting the emulsion.","Destruction of the interfacial film due to incompatibility."],a:3,e:"Oppositely charged surfactants are incompatible and can destroy the interfacial film."},
+{s:4,q:"Which of the following is an example of an anionic surfactant that may form the interfacial film involved in the incompatibility described in the lecture?",o:["Sodium oleate.","A cationic surfactant.","Methylparaben.","Propylene glycol."],a:0,e:"Sodium oleate is specifically identified as an example of an anionic surfactant."},
+{s:4,q:"Which combination contains only anionic surfactants specifically mentioned in the lecture?",o:["Methylparaben, propylparaben and BHA.","Sodium oleate, potassium oleate and sodium lauryl sulphate.","Glycerol, PEG and propylene glycol.","BHA, BHT and tocopherol."],a:1,e:"Sodium oleate, potassium oleate and sodium lauryl sulphate are all listed as anionic surfactants."},
+{s:4,q:"Regarding the effect of temperature on emulsion stability, which statement is correct?",o:["Only high storage temperatures cause instability.","Only low storage temperatures cause instability.","Emulsions are generally unstable at both high and low storage temperatures.","Temperature has no effect on emulsion stability."],a:2,e:"Emulsions are generally unstable at both high and low storage temperatures."},
+{s:4,q:"Microbial spoilage may destabilize an emulsion because microorganisms are thought to:",o:["Convert the continuous phase into a humectant.","Increase the mechanical strength of the interfacial film.","Prevent the movement of dispersed droplets.","Metabolize the surface-active agents."],a:3,e:"Microorganisms are thought to metabolize the surface-active agents — the mechanism proposed in the lecture."}
+];
+
+const $=id=>document.getElementById(id);
+const L=["A","B","C","D"];
+let i=0,score=0,answered=false,log=[];
+
+// bubbles
+(function(){const b=$("bubbles");for(let k=0;k<16;k++){const s=document.createElement("span"),z=8+Math.random()*34;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${14+Math.random()*18}s;animation-delay:${-Math.random()*20}s`;b.appendChild(s)}})();
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+
+function start(){i=0;score=0;log=[];$("tot").textContent=Q.length;show("quiz");render()}
+
+function render(){
+  const q=Q[i];answered=false;
+  $("secChip").textContent=SECTIONS[q.s];
+  $("qn").textContent="Question "+(i+1);
+  $("qt").textContent=q.q;
+  $("cur").textContent=i+1;$("sc").textContent=score;
+  $("pb").style.width=(i/Q.length*100)+"%";
+  const box=$("opts");box.innerHTML="";
+  q.o.forEach((t,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<span class="L">${L[k]}</span><span></span>`;b.lastChild.textContent=t;
+    b.onclick=()=>pick(k);box.appendChild(b);
+  });
+  $("fb").className="fb";
+  const nb=$("nextBtn");nb.classList.remove("show");
+  nb.textContent=i===Q.length-1?"See Results ✦":"Next Question →";
+}
+
+function pick(k){
+  if(answered)return;answered=true;
+  const q=Q[i],ok=k===q.a;
+  if(ok)score++;
+  log.push({i,k,ok});
+  document.querySelectorAll(".opt").forEach((b,n)=>{
+    b.classList.add("lock");
+    if(n===q.a)b.classList.add("correct");
+    else if(n===k)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  $("sc").textContent=score;
+  const fb=$("fb");fb.className="fb show "+(ok?"ok":"no");
+  $("fbh").textContent=ok?"✓ Correct":"✕ Incorrect — correct answer: "+L[q.a];
+  $("fbp").textContent=q.e;
+  $("pb").style.width=((i+1)/Q.length*100)+"%";
+  $("nextBtn").classList.add("show");
+  setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"nearest"}),80);
+}
+
+function next(){
+  if(!answered)return;
+  if(i<Q.length-1){i++;render();window.scrollTo({top:0,behavior:"smooth"})}else finish();
+}
+
+function finish(){
+  show("result");
+  const n=Q.length,pct=Math.round(score/n*100);
+  $("rs").textContent=score;$("rsm").textContent="/ "+n+" · "+pct+"%";
+  setTimeout(()=>{$("rc").style.strokeDashoffset=578-578*score/n},150);
+  let v,m;
+  if(pct>=90){v="Outstanding 🏆";m="Elite-level mastery. You're exam-ready."}
+  else if(pct>=75){v="Excellent ✦";m="Strong command of the material. Polish the few gaps."}
+  else if(pct>=60){v="Good Progress";m="Solid foundation — review the explanations for the missed items."}
+  else{v="Keep Going";m="Revisit the key distinctions, then try again."}
+  $("verdict").textContent=v;$("vmsg").textContent=m;
+  const sec=$("secs");sec.innerHTML="";
+  SECTIONS.forEach((name,s)=>{
+    const tot=Q.filter(q=>q.s===s).length,got=log.filter(l=>l.ok&&Q[l.i].s===s).length;
+    const d=document.createElement("div");d.className="sec";
+    d.innerHTML=`<div class="r"><span>${name}</span><em>${got}/${tot}</em></div><div class="b"><i style="width:0"></i></div>`;
+    sec.appendChild(d);
+    setTimeout(()=>d.querySelector("i").style.width=(got/tot*100)+"%",300);
+  });
+  const rv=$("review");rv.classList.remove("show");rv.innerHTML="";
+  const wrong=log.filter(l=>!l.ok);
+  let h="<h3>Review of mistakes</h3>";
+  if(!wrong.length)h+='<div class="perfect">Perfect score — nothing to review! 🎉</div>';
+  wrong.forEach(l=>{
+    const q=Q[l.i];
+    h+=`<div class="ri"><div class="q"></div><div class="y"></div><div class="c"></div><div class="e"></div></div>`;
+  });
+  rv.innerHTML=h;
+  rv.querySelectorAll(".ri").forEach((el,n)=>{
+    const l=wrong[n],q=Q[l.i];
+    el.querySelector(".q").textContent=(l.i+1)+". "+q.q;
+    el.querySelector(".y").textContent="Your answer: "+L[l.k]+". "+q.o[l.k];
+    el.querySelector(".c").textContent="Correct answer: "+L[q.a]+". "+q.o[q.a];
+    el.querySelector(".e").textContent=q.e;
+  });
+}
+
+$("startBtn").onclick=start;
+$("nextBtn").onclick=next;
+$("retry").onclick=start;
+$("home").onclick=()=>show("cover");
+$("revBtn").onclick=()=>{const r=$("review");r.classList.add("show");r.scrollIntoView({behavior:"smooth"})};
+document.addEventListener("keydown",e=>{
+  if(!$("quiz").classList.contains("active"))return;
+  const k="abcd".indexOf(e.key.toLowerCase());
+  if(k>-1&&e.key.length===1)pick(k);
+  else if(e.key==="Enter")next();
+});
+</script>
+</body>
+</html>

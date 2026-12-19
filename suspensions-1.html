@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Pharmaceutical Suspensions — Interactive Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap"></noscript>
+<style>
+:root{--bg:#07131f;--card:#0f2335;--line:#1d3a52;--ink:#e9f3f5;--mut:#8fa9b8;--ok:#3ddc97;--bad:#ff6b7a;--ac:#5ad1e6;--ac2:#b69cff}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#12395a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2a1f55 0,transparent 55%),var(--bg);color:var(--ink);min-height:100vh;line-height:1.55}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06111b;border:0;padding:14px 28px;border-radius:14px;font-weight:600;font-size:1.05rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#start{text-align:center;padding:50px 10px}
+#start h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800}
+#start p{color:var(--mut);max-width:520px;margin:18px auto 30px}
+.flask{width:110px;height:150px;margin:0 auto 24px;position:relative}
+.flask i{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--ac);opacity:.8;animation:fall 3.2s ease-in infinite}
+@keyframes fall{from{transform:translateY(-130px);opacity:0}15%{opacity:.9}to{transform:translateY(0);opacity:.9}}
+.tube{position:absolute;inset:0;border:3px solid var(--line);border-top:0;border-radius:0 0 55px 55px;overflow:hidden;background:rgba(90,209,230,.06)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.chip{border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:var(--mut);font-size:.9rem}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .4s}
+.stat{font-size:.9rem;color:var(--mut);white-space:nowrap}.stat strong{color:var(--ink)}
+.layout{display:grid;grid-template-columns:1fr 92px;gap:18px}
+@media(max-width:620px){.layout{grid-template-columns:1fr}.side{display:none}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.q h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600;margin-bottom:20px}
+.qn{color:var(--ac);font-size:.9rem;margin-bottom:8px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#0b1c2c;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(4px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--line);display:grid;place-items:center;font-weight:600;font-size:.9rem}
+.opt.ok{border-color:var(--ok);background:rgba(61,220,151,.12)}.opt.ok .k{background:var(--ok);color:#06111b}
+.opt.no{border-color:var(--bad);background:rgba(255,107,122,.12);animation:shake .35s}.opt.no .k{background:var(--bad);color:#06111b}
+.opt:disabled{cursor:default;color:var(--ink)}.opt.dim{opacity:.55}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.exp{margin-top:14px;padding:16px;border-radius:14px;border-left:4px solid var(--ac);background:rgba(90,209,230,.08);font-size:.97rem}
+.exp.g{border-color:var(--ok)}.exp.r{border-color:var(--bad)}.exp b{display:block;margin-bottom:4px}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 10px;text-align:center;font-size:.8rem;color:var(--mut)}
+.col{position:relative;width:46px;height:260px;margin:8px auto;border:3px solid var(--line);border-top:0;border-radius:0 0 22px 22px;overflow:hidden;background:rgba(90,209,230,.05)}
+.sed{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(var(--ac),var(--ac2));transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+.Fv{font-family:Fraunces,serif;font-size:1.3rem;color:var(--ink);font-weight:800}
+#res{text-align:center}
+#res h1{font-size:clamp(2rem,5vw,3rem)}
+.ring{width:170px;height:170px;border-radius:50%;margin:24px auto;display:grid;place-items:center;font-family:Fraunces,serif;font-size:2.6rem;font-weight:800;background:conic-gradient(var(--ok) var(--p,0%),var(--line) 0)}
+.ring span{width:136px;height:136px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.rev{text-align:left;margin-top:26px}
+.rev .q{margin-bottom:14px;padding:18px}.rev p{margin:6px 0;font-size:.95rem}
+.rev .a{color:var(--ok)}.rev .w{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="portal-compat">html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#portal-back-link:hover{opacity:.92;transform:translateY(-1px)}@media(max-width:480px){#portal-back-link{padding:6px 11px;font-size:12px}}</style>
+</head><body>
+<a href="../index.html" id="portal-back-link" style="position:fixed;top:max(12px,env(safe-area-inset-top,12px));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(10,16,32,0.72);color:#f1f5ff;border:1px solid rgba(255,255,255,0.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.22);-webkit-tap-highlight-color:transparent;">← All Quizzes</a><div class="wrap">
+
+<section id="start">
+ <div class="flask"><div class="tube"></div></div>
+ <h1>Pharmaceutical Suspensions</h1>
+ <p>Pharmaceutics 1 · Lecture 8. Thirty high-yield MCQs on flocculation, Stokes' Law and sedimentation volume. Every answer comes with an explanation.</p>
+ <div class="chips"><span class="chip">30 questions</span><span class="chip">Instant feedback</span><span class="chip">Live F value</span><span class="chip">Keys 1–4 or A–D</span></div>
+ <button class="btn" id="go">Start quiz</button>
+ <button class="btn ghost" id="goS">Start shuffled</button>
+</section>
+
+<section id="quiz" class="hide">
+ <div class="top"><div class="bar"><b id="pb"></b></div><div class="stat"><strong id="cur">1</strong>/30 · Streak <strong id="stk">0</strong></div></div>
+ <div class="layout">
+  <div class="q" id="card"></div>
+  <aside class="side">Your F<div class="col"><div class="sed" id="sed"></div></div><div class="Fv" id="fv">–</div>correct ÷ answered</aside>
+ </div>
+</section>
+
+<section id="res" class="hide"></section>
+</div>
+<script>
+const D=[
+["What is the primary particle size threshold that defines coarse pharmaceutical suspensions?",["Less than 0.1 µm","Mostly greater than 1 µm","Exactly 0.1–0.5 µm","Greater than 500 µm"],1,"A suspension is a coarse dispersion of insoluble solid in a liquid; particles are mostly larger than 1 µm. Options A and C describe colloidal sizes."],
+["Under which condition do particles in a coarse suspension show observable Brownian movement?",["When the dispersion medium has low viscosity","When the dispersion medium has high viscosity","Only after an irreversible hard cake forms","When solid concentration exceeds 50%"],0,"Brownian motion is seen in low-viscosity media. High viscosity damps particle movement."],
+["Typical amount of solid drug per 5 mL in pediatric oral antibiotic suspensions?",["10 to 50 mg","50 to 100 mg","100 to 200 mg","250 to 500 mg"],3,"Pediatric antibiotic suspensions commonly carry 250–500 mg of drug per 5 mL dose."],
+["Which suspensions commonly contain high concentrations of heavy solids such as barium sulphate?",["Radio-opaque and antacid suspensions","Pediatric antibiotic oral syrups","Ophthalmic drop suspensions","Topical cosmetic emulsions"],0,"Radio-opaque (e.g. barium sulphate) and antacid suspensions carry very high solid loads."],
+["Topical suspension lotions often contain a dispersed solid concentration exceeding:",["1%","5%","10%","20%"],3,"Topical lotions frequently exceed 20% dispersed solid."],
+["Standard solid concentration range in parenteral (depot) suspensions?",["0.5% to 30%","35% to 50%","55% to 70%","75% to 90%"],0,"Injectable depot suspensions contain about 0.5–30% solids. Higher loads would block needles."],
+["Which two parameters are most critical in parenteral suspensions for syringeability and depot bioavailability?",["Flavor and sweetness","Viscosity and particle size","Color and light transmission","Refractive index and boiling point"],1,"Viscosity and particle size control passage through the needle and drug release from the depot."],
+["Which film property is essential for a topical suspension lotion once dried on skin?",["A rigid, brittle crust that flakes off","An elastic protective film that does not rub off easily","A sticky, non-drying greasy layer","A completely water-soluble film"],1,"The lotion should dry quickly into an elastic, adherent protective film."],
+["Which dispersed-phase characteristics must be chosen with care to optimize a suspension?",["Particle size, size distribution, specific surface area, polymorphic form","Boiling point, freezing point, density, refractive index","Molecular weight, partition coefficient, dielectric constant, conductivity","Viscosity, pH, optical rotation, surface tension"],0,"The lecture highlights particle size, size distribution, specific surface area and polymorphic form."],
+["How is physical stability of a suspension defined?",["Total dissolution of all particles","No particle settling for years without agitation","Particles do not aggregate and stay uniformly distributed, or readily resuspend on moderate agitation","Spontaneous conversion into a transparent gel"],2,"Settling is expected, so the practical criterion is easy resuspension on moderate shaking."],
+["Why do dispersed particles tend to aggregate or flocculate spontaneously?",["To increase total surface area","To minimize surface free energy from high interfacial area","To absorb thermal energy from the vehicle","To obey Fick's first law"],1,"Fine particles have high interfacial free energy (ΔG = γ·ΔA). Aggregation reduces area and therefore free energy."],
+["What forces hold together the light, fluffy floccules in a flocculated suspension?",["Covalent bonds","Strong metallic bonds","Ionic cross-links","Weak van der Waals forces"],3,"Floccules are held by weak, reversible van der Waals forces, so mild shaking breaks them up."],
+["What mechanism forms the irreversible hard cake in a deflocculated suspension?",["Growth and fusing of crystals in the sediment","Loose van der Waals networks","Excess wetting agent","Rapid settling of large fluffy aggregates"],0,"Closely packed settled particles adhere strongly and crystals grow and fuse, producing a solid cake."],
+["Which is a characteristic of a FLOCCULATED suspension?",["Particles settle slowly as separate entities","Supernatant stays turbid for a long time","Settled particles form a dense, irreversible cake","Sediment forms loose aggregates that resuspend easily on gentle shaking"],3,"Flocculated systems give a loose, porous sediment that does not cake. A–C describe deflocculated systems."],
+["Which supernatant observation uniquely identifies a DEFLOCCULATED suspension?",["Rapidly clearing supernatant with a sharp boundary","Completely clear supernatant within seconds","Supernatant stays turbid for a long period with no clear boundary","Immediate gelation of the upper layer"],2,"Fine individual particles remain suspended, so the supernatant stays turbid with no sharp boundary."],
+["Which expression is Stokes' Law for terminal settling velocity of a sphere?",["v = 2r²(ρs − ρo)g / 9η₀","v = 9r(ρs − ρo)g / 2η₀","v = r²(ρs + ρo) / 18η₀g","v = 2r(ρs − ρo) / 9η₀g"],0,"v = 2r²(ρs − ρo)g / 9η₀. Velocity depends on r², the density difference and g, and is inversely proportional to viscosity."],
+["Under which solid concentration does a suspension obey Stokes' Law (free settling)?",["10–20% solids","Pastes over 50% solids","Dilute, below about 2 g solids per 100 mL","All suspensions regardless of concentration"],2,"Stokes' Law applies to dilute suspensions (under about 2 g/100 mL) where particles settle without interference."],
+["Why does Stokes' Law fail in concentrated suspensions (>5–10% solids)?",["Brownian motion accelerates settling","Medium density drops to zero","Gravity stops acting on particles","Particles interfere with each other, causing hindered settling"],3,"Particles collide and obstruct one another, so settling is hindered and the law no longer applies."],
+["How is sedimentation volume F calculated?",["F = V₀ / Vu","F = Vu × V₀","F = V₀ − Vu","F = Vu / V₀"],3,"F = Vu / V₀: ultimate sediment volume divided by the original suspension volume."],
+["What does F = 1 signify?",["Sediment is half the original volume","Hard caking has occurred","Ideal suspension: no net sedimentation, no clear supernatant","The vehicle has evaporated"],2,"When Vu = V₀ the sediment fills the whole volume, so the system is completely stable."],
+["When can F exceed 1?",["When particles form a dense, compact cake","When diluted below 0.1% solids","When a fluffy sediment forms whose volume exceeds the initial volume (extra vehicle or loose network)","When all vehicle is removed by filtration"],2,"A voluminous, porous flocculated network can occupy more than the original volume, giving F > 1."],
+["According to Stokes' Law, how does reducing particle size affect settling velocity and F (as framed in this lecture)?",["Decreases velocity and enhances F","Increases velocity and decreases F","No effect on either","Causes immediate hard caking"],0,"Since v ∝ r², smaller particles settle much more slowly and stay suspended longer."],
+["What is the main formulation role of flocculating agents?",["Prevent hard caking by forming loose aggregates that resuspend easily","Increase drug solubility to form a true solution","Remove the need to shake the bottle","Reduce vehicle viscosity to zero"],0,"They induce controlled flocculation, giving loose aggregates that prevent tight packing and caking."],
+["Which statement correctly contrasts flocculated and deflocculated systems?",["Flocculated: slow settling, hard cake. Deflocculated: rapid settling, easy redispersion","Both behave identically","Flocculated: rapid settling, loose sediment, easy redispersion. Deflocculated: slow settling, hard cake, difficult redispersion","Flocculated never settle; deflocculated form clear solutions"],2,"Flocculated: fast settling, loose sediment, easy redispersion. Deflocculated: slow settling, dense cake, hard to redisperse."],
+["Which is NOT a desirable property of an acceptable suspension?",["Settles slowly and resuspends easily on gentle shaking","Flows freely from bottle orifice and syringe needle","Settles into a dense hard cake that resists redispersion","External lotion dries into an elastic protective film"],2,"A non-redispersible hard cake is the main physical instability defect."],
+["If the viscosity of the medium (η₀) is doubled, all else equal, what happens to settling velocity under Stokes' Law?",["Doubled","Halved","Increases four-fold","Unchanged"],1,"v ∝ 1/η₀, so doubling viscosity halves v. (Doubling the radius would quadruple v.)"],
+["What does the supernatant look like in a FLOCCULATED suspension shortly after standing?",["Highly turbid with fine particles suspended","Completely clear: fine particles are swept into the falling floccules","Opaque yellow with floating oil droplets","Converted into a rigid crystalline solid"],1,"Fine particles are co-aggregated into floccules, leaving a clear supernatant above a sharp boundary."],
+["In Stokes' Law, what does (ρs − ρo) represent?",["Density difference between solid phase and liquid medium","Difference between particle radius and viscosity","Ratio of sediment volume to total volume","Electrical potential difference across the double layer"],0,"ρs is particle density and ρo is medium density. Their difference drives sedimentation."],
+["Why is controlled flocculation preferred over complete deflocculation?",["Deflocculated systems form irreversible hard cakes; flocculated ones resuspend readily","Deflocculated systems are toxic","Flocculated systems are transparent solutions","Deflocculated systems cannot be put in glass"],0,"Deflocculated cakes cannot be redispersed, so accurate dosing is impossible. Controlled flocculation keeps the sediment redispersible."],
+["A 100 mL suspension settles to an ultimate sediment volume of 50 mL. What is F?",["0.2","0.5","1.0","2.0"],1,"F = Vu / V₀ = 50 / 100 = 0.5."]
+];
+D[0][0]="What is the primary particle size threshold that defines coarse pharmaceutical suspensions?";
+const $=id=>document.getElementById(id),L="ABCD";
+let Q,i,score,streak,answered,wrong;
+function begin(sh){Q=D.map((d,n)=>({d,n}));if(sh)Q.sort(()=>Math.random()-.5);i=0;score=0;streak=0;answered=0;wrong=[];
+ $('start').classList.add('hide');$('res').classList.add('hide');$('quiz').classList.remove('hide');upd();show()}
+function upd(){$('fv').textContent=answered?(score/answered).toFixed(2):'–';$('sed').style.height=(answered?score/answered*100:0)+'%';$('stk').textContent=streak;$('pb').style.width=(i/Q.length*100)+'%';$('cur').textContent=Math.min(i+1,Q.length)}
+function show(){const {d}=Q[i],c=$('card');c.innerHTML=`<div class="qn">Question ${i+1}</div><h2></h2><div id="opts"></div><div id="fb"></div><div class="nav"></div>`;
+ c.querySelector('h2').textContent=d[0];
+ d[1].forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="k">${L[k]}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>pick(k);$('opts').appendChild(b)});upd()}
+function pick(k){const {d,n}=Q[i],bs=[...document.querySelectorAll('.opt')],ok=k===d[2];if(bs[0].disabled)return;
+ bs.forEach((b,x)=>{b.disabled=true;if(x===d[2])b.classList.add('ok');else if(x===k)b.classList.add('no');else b.classList.add('dim')});
+ answered++;if(ok){score++;streak++}else{streak=0;wrong.push({d,k})}
+ $('fb').innerHTML=`<div class="exp ${ok?'g':'r'}"><b>${ok?'Correct':'Not quite. The answer is '+L[d[2]]}</b>${d[3]}</div>`;
+ const nb=document.createElement('button');nb.className='btn';nb.textContent=i===Q.length-1?'See results':'Next question';nb.onclick=next;document.querySelector('.nav').appendChild(nb);nb.focus();
+ $('pb').style.width=((i+1)/Q.length*100)+'%';$('fv').textContent=(score/answered).toFixed(2);$('sed').style.height=(score/answered*100)+'%';$('stk').textContent=streak}
+function next(){i++;i>=Q.length?finish():show()}
+function finish(){$('quiz').classList.add('hide');const r=$('res'),p=Math.round(score/Q.length*100);
+ const msg=p>=90?'Outstanding. Exam-ready.':p>=75?'Strong. Review the misses below.':p>=50?'Getting there. Revisit flocculation and Stokes\' Law.':'Reread the lecture, then try again.';
+ r.classList.remove('hide');r.innerHTML=`<h1>${msg}</h1><div class="ring" style="--p:${p}%"><span>${p}%</span></div><p>${score} of ${Q.length} correct · Final F = ${(score/Q.length).toFixed(2)}</p>
+ <div class="row"><button class="btn" id="again">Retake all</button>${wrong.length?'<button class="btn ghost" id="rw">Retry missed ('+wrong.length+')</button>':''}</div><div class="rev" id="rev"></div>`;
+ $('again').onclick=()=>begin(true);const rw=$('rw');if(rw)rw.onclick=()=>{const m=wrong.map(w=>w.d);Q=m.map((d,n)=>({d,n}));i=0;score=0;streak=0;answered=0;wrong=[];r.classList.add('hide');$('quiz').classList.remove('hide');show()};
+ wrong.forEach(w=>{const e=document.createElement('div');e.className='q';e.innerHTML='<p><b></b></p><p class="w"></p><p class="a"></p><p></p>';const ps=e.querySelectorAll('p');
+ ps[0].firstChild.textContent=w.d[0];ps[1].textContent='Your answer: '+L[w.k]+') '+w.d[1][w.k];ps[2].textContent='Correct: '+L[w.d[2]]+') '+w.d[1][w.d[2]];ps[3].textContent=w.d[3];$('rev').appendChild(e)});
+ scrollTo(0,0)}
+$('go').onclick=()=>begin(false);$('goS').onclick=()=>begin(true);
+addEventListener('keydown',e=>{if($('quiz').classList.contains('hide'))return;const k=e.key.toUpperCase(),x=L.indexOf(k),y=['1','2','3','4'].indexOf(k);
+ const o=x>-1?x:y;if(o>-1)pick(o);else if(e.key==='Enter'){const nb=document.querySelector('.nav .btn');if(nb&&document.activeElement!==nb)nb.click()}});
+// falling particles on start
+const f=document.querySelector('.flask');for(let n=0;n<14;n++){const s=document.createElement('i');s.style.left=(8+Math.random()*84)+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.width=s.style.height=(5+Math.random()*8)+'px';f.appendChild(s)}
+</script></body></html>

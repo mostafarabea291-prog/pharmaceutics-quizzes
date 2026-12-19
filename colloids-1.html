@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Properties of Colloids – Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap"></noscript>
+<style>
+:root{--bg:#050a18;--panel:#0c1530cc;--line:#1f2d52;--ink:#e8efff;--mute:#8a9bc4;--beam:#5ee7ff;--gold:#f0b44c;--ok:#47e0a0;--bad:#ff6b7d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(1200px 700px at 15% -10%,#10214d 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.beam{position:fixed;left:-10%;top:38%;width:130%;height:150px;z-index:0;transform:rotate(-7deg);pointer-events:none;
+background:linear-gradient(180deg,transparent,rgba(94,231,255,.10) 50%,transparent);filter:blur(14px)}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px 48px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.screen{display:none}.screen.on{display:block;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(42px,9vw,78px);background:linear-gradient(100deg,#fff 20%,var(--beam) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.hero p{color:var(--mute);margin:18px 0 28px;max-width:52ch;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.facts span{border:1px solid var(--line);background:var(--panel);padding:8px 14px;border-radius:999px;font-size:14px;color:var(--ink)}
+button{font:inherit;cursor:pointer;color:inherit}
+.go{background:linear-gradient(135deg,var(--beam),#3b8bff);color:#021022;font-weight:700;font-size:18px;border:0;padding:16px 38px;border-radius:14px;box-shadow:0 0 40px #5ee7ff55;transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translateY(-2px);box-shadow:0 0 60px #5ee7ff88}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--beam),var(--gold));transition:width .5s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card h2{font-size:clamp(22px,4vw,30px);margin-bottom:22px;font-weight:500}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:#0a1228;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s,transform .15s,background .15s}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--beam);transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:#0d2a2a}.opt.ok b{background:var(--ok);color:#03150e}
+.opt.no{border-color:var(--bad);background:#2b1220;animation:shake .35s}.opt.no b{background:var(--bad);color:#2a0610}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.exp{display:none;margin-top:20px;padding:16px 18px;border-left:3px solid var(--gold);background:#f0b44c14;border-radius:0 12px 12px 0;color:#f3e6c9;font-size:15px}
+.exp.on{display:block;animation:in .4s both}
+.exp strong{display:block;margin-bottom:4px;color:var(--gold)}
+.nav{display:flex;justify-content:flex-end;margin-top:20px;min-height:52px}
+.next{background:var(--ink);color:#050a18;font-weight:700;border:0;padding:13px 28px;border-radius:12px;display:none}
+.next.on{display:block}
+.res{text-align:center}
+.ring{width:190px;height:190px;margin:10px auto 18px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 44px Fraunces,serif}
+.res h2{font-size:34px}.res p{color:var(--mute);margin:8px 0 26px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ghost{background:transparent;border:1px solid var(--line);padding:14px 26px;border-radius:12px}
+.ghost:hover{border-color:var(--beam)}
+.rev{margin-top:28px;text-align:left;display:none}
+.rev.on{display:block}
+.rev div{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.rev small{color:var(--mute);display:block;margin-top:2px}
+.rev .t{color:var(--ok)}.rev .f{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="portal-compat">html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#portal-back-link:hover{opacity:.92;transform:translateY(-1px)}@media(max-width:480px){#portal-back-link{padding:6px 11px;font-size:12px}}</style>
+</head>
+<body>
+<a href="../index.html" id="portal-back-link" style="position:fixed;top:max(12px,env(safe-area-inset-top,12px));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(10,16,32,0.72);color:#f1f5ff;border:1px solid rgba(255,255,255,0.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.22);-webkit-tap-highlight-color:transparent;">← All Quizzes</a>
+<canvas id="c" aria-hidden="true"></canvas><div class="beam" aria-hidden="true"></div>
+<main>
+  <section id="start" class="screen hero on">
+    <h1>Properties of Colloids</h1>
+    <p>Twenty questions on the Faraday–Tyndall effect, Brownian motion, Stokes’ law and viscosity. Pick an answer to see the explanation straight away.</p>
+    <div class="facts"><span>20 questions</span><span>Instant feedback</span><span>Keys A–D to answer, Enter for next</span></div>
+    <button class="go" id="begin">Start quiz</button>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="top"><span id="cnt"></span><span id="sc"></span></div>
+    <div class="bar"><i id="pg"></i></div>
+    <div class="card">
+      <h2 id="q"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="exp" id="exp"></div>
+    </div>
+    <div class="nav"><button class="next" id="next"></button></div>
+  </section>
+
+  <section id="end" class="screen res">
+    <div class="card">
+      <div class="ring"><svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="82" fill="none" stroke="#1f2d52" stroke-width="12"/><circle id="arc" cx="95" cy="95" r="82" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="515" stroke-dashoffset="515" style="transition:stroke-dashoffset 1.2s ease"/><defs><linearGradient id="g"><stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#f0b44c"/></linearGradient></defs></svg><span id="pct"></span></div>
+      <h2 id="verdict"></h2><p id="detail"></p>
+      <div class="row"><button class="go" id="again">Try again</button><button class="ghost" id="rv">Review answers</button></div>
+      <div class="rev" id="rev"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const Q=[
+["What optical phenomenon is produced when a strong beam of light is passed through a colloidal sol and scattered by the particles?",["Refractive index distortion","Faraday-Tyndall effect","Fluorescence emission","X-ray diffraction"],1,"A strong light beam passing through a sol is scattered by the colloidal particles. This scattering is the Faraday-Tyndall effect."],
+["Which instrument lets you examine the bright light points responsible for the Tyndall effect against a dark background at right angles?",["Ultra-microscope","Transmission electron microscope","Compound light microscope","Phase-contrast microscope"],0,"In ultra-microscopy an intense beam crosses the sol against a dark background, viewed at right angles, so each scattering particle appears as a light point."],
+["Light scattering based on the Faraday-Tyndall effect is widely used to determine which property?",["Critical micelle concentration","Molecular weight of colloids","Interfacial tension","Freezing point depression"],1,"Light scattering is a widely used method for the molecular weight of colloids, and also gives information on particle shape and size."],
+["A colloidal gold chloride sol is deep red. What accounts for the colour of such sols?",["Total internal reflection","Thermal radiation from Brownian motion","Selective absorption of certain wavelengths","Destructive phase interference"],2,"The strong colour of many colloids is due to absorption of light of certain wavelengths."],
+["Which kinetic property of colloids is gravitationally induced?",["Brownian motion","Viscosity","Electrophoresis","Sedimentation"],3,"Kinetic properties are classed as thermally induced (Brownian motion), gravitationally induced (sedimentation) and induced by applied stress (viscosity)."],
+["What is the approximate upper particle size at which random Brownian motion can be seen under a microscope?",["About 5 µm","About 0.1 nm","About 50 µm","About 500 µm"],0,"Erratic, random Brownian motion can be observed under a microscope for particles as large as about 5 µm."],
+["What is the fundamental cause of Brownian motion?",["Electrostatic repulsion between like charges","Gravitational settling of dense particles","Bombardment of colloidal particles by molecules of the dispersion medium","Convection currents from ambient heat"],2,"Colloidal particles are constantly bombarded by the much smaller molecules of the dispersion medium, producing the random motion."],
+["Why can the motion of the dispersion-medium molecules not be seen during Brownian motion observation?",["They move too slowly","They absorb all visible light","They are too small to see","They lack kinetic energy"],2,"The solvent molecules are too small to be seen, so only the motion of the larger bombarded particles is observed."],
+["How is the velocity of particles in Brownian motion related to particle size?",["Velocity decreases as size decreases","Velocity increases as size decreases","Velocity is independent of size","Velocity is zero for sub-micron particles"],1,"Smaller particles are knocked about more easily, so velocity increases with decreasing particle size."],
+["Which change to the vehicle decreases, and eventually stops, Brownian movement?",["Decreasing medium density","Heating to a high temperature","Diluting with a low-viscosity solvent","Increasing medium viscosity, e.g. adding glycerin"],3,"Raising the viscosity of the medium (for example with glycerin) slows Brownian movement and eventually halts it."],
+["By Stokes’ law, v = 2r²(ρ − ρ₀)g / 9η₀, what happens to sedimentation velocity if the radius doubles?",["It increases four-fold","It doubles","It is halved","It decreases four-fold"],0,"v is proportional to r². Doubling r multiplies v by 2² = 4."],
+["In Stokes’ law, v = 2r²(ρ − ρ₀)g / 9η₀, what does η₀ represent?",["Density of the particles","Viscosity of the medium","Acceleration due to gravity","Density of the medium"],1,"η₀ is the viscosity of the dispersion medium. ρ is particle density, ρ₀ is medium density and g is gravitational acceleration."],
+["By Stokes’ law, what happens to sedimentation velocity if the viscosity of the medium is doubled?",["It doubles","It quadruples","It is halved","It drops to zero"],2,"v is inversely proportional to η₀, so doubling the viscosity halves the velocity."],
+["How is viscosity defined?",["The rate of gravitational settling under an external force","The intensity of light scattered per unit concentration","The net charge at the particle shear plane","An expression of the resistance to flow of a system under an applied stress"],3,"Viscosity expresses the resistance to flow of a system under an applied stress."],
+["What is needed to make a more viscous liquid flow at a particular rate?",["A smaller applied force","A greater applied force","Zero shear stress","Negative thermal energy"],1,"The more viscous the liquid, the greater the force that must be applied to make it flow at a given rate."],
+["How does particle geometry influence the viscosity of a dispersion?",["Spherocolloids give low viscosity; systems with linear particles are more viscous","Linear particles give low viscosity; spherocolloids are more viscous","Geometry has no effect on viscosity","Spherical particles always form rigid gels"],0,"Spherocolloids form dispersions of relatively low viscosity, whereas systems containing linear (extended) particles are more viscous."],
+["Which colloidal particles give dispersions of relatively LOW viscosity?",["Linear macromolecules","Fibrous polymer chains","Spherocolloids","Asymmetric rod-like polymers"],2,"Spherical particles (spherocolloids) disturb flow least, giving low viscosity compared with linear or elongated particles."],
+["Which kinetic property is induced by an externally applied stress?",["Brownian motion","Sedimentation","Faraday-Tyndall scattering","Viscosity"],3,"Viscosity reflects behaviour under applied stress. Brownian motion is thermally induced and sedimentation is gravitationally induced."],
+["Which arrangement is used in an ultra-microscope to see the light points responsible for the Tyndall effect?",["An intense beam through the sol against a dark background, viewed at right angles","A parallel beam against a bright white background","Polarised light through a prism","Infrared light through an opaque container"],0,"The intense beam passes through the sol against a dark background and the scattered light is viewed at right angles."],
+["Which materials are identified in the lecture as widely studied by light scattering?",["Coarse emulsions and suspensions","Molecular solutions of sodium chloride","Oily ointments and pastes","Proteins, synthetic polymers and lyophobic sols"],3,"Light scattering has been widely used to study proteins, synthetic polymers and lyophobic sols."]
+];
+const $=id=>document.getElementById(id),L="ABCD";
+let i=0,score=0,locked=false,log=[];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
+function start(){i=0;score=0;log=[];$('rev').classList.remove('on');show('quiz');render()}
+function render(){
+  const [q,o]=Q[i];locked=false;
+  $('cnt').textContent='Question '+(i+1)+' of '+Q.length;
+  $('sc').textContent='Score '+score;
+  $('pg').style.width=(i/Q.length*100)+'%';
+  $('q').textContent=q;
+  $('opts').innerHTML='';
+  o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+L[k]+'</b><span></span>';b.lastChild.textContent=t;b.onclick=()=>pick(k);$('opts').append(b)});
+  $('exp').className='exp';$('next').className='next';
+  $('next').textContent=i==Q.length-1?'See results':'Next question';
+}
+function pick(k){
+  if(locked)return;locked=true;
+  const a=Q[i][2],bs=[...$('opts').children];
+  bs.forEach((b,n)=>{b.disabled=true;if(n==a)b.classList.add('ok');else if(n==k)b.classList.add('no');else b.classList.add('dim')});
+  if(k==a)score++;
+  log.push(k);
+  $('sc').textContent='Score '+score;
+  $('exp').innerHTML='<strong>'+(k==a?'Correct':'Correct answer: '+L[a])+'</strong>'+Q[i][3];
+  $('exp').classList.add('on');$('next').classList.add('on');$('next').focus();
+}
+function next(){if(!locked)return;i++;i<Q.length?render():finish()}
+function finish(){
+  show('end');
+  const p=Math.round(score/Q.length*100);
+  $('pct').textContent=p+'%';
+  setTimeout(()=>$('arc').style.strokeDashoffset=515*(1-score/Q.length),80);
+  $('verdict').textContent=p>=90?'Outstanding':p>=75?'Strong result':p>=50?'Getting there':'Worth another pass';
+  $('detail').textContent='You answered '+score+' of '+Q.length+' correctly.';
+  $('rev').innerHTML='';
+  Q.forEach((q,n)=>{const d=document.createElement('div'),ok=log[n]==q[2];
+    d.innerHTML='<span class="'+(ok?'t':'f')+'">'+(ok?'Correct':'Missed')+'</span> · Q'+(n+1)+'<small></small>';
+    d.lastChild.textContent=q[0]+' → '+L[q[2]]+') '+q[1][q[2]];$('rev').append(d)});
+}
+$('begin').onclick=start;$('again').onclick=start;$('next').onclick=next;
+$('rv').onclick=()=>$('rev').classList.toggle('on');
+addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('on'))return;
+  const k=L.indexOf(e.key.toUpperCase());
+  if(e.key.length==1&&k>-1)pick(k);
+  else if(e.key=='Enter'&&locked){e.preventDefault();next()}
+});
+// Brownian particles
+const cv=$('c'),x=cv.getContext('2d');let W,H,P=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(90,W/12|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,a:Math.random()*.6+.2,g:Math.random()<.2}))}
+size();addEventListener('resize',size);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(){
+  x.clearRect(0,0,W,H);
+  for(const p of P){
+    if(!calm){p.x+=(Math.random()-.5)*(3.2/p.r);p.y+=(Math.random()-.5)*(3.2/p.r);p.x=(p.x+W)%W;p.y=(p.y+H)%H}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);
+    x.fillStyle=p.g?'rgba(240,180,76,'+p.a+')':'rgba(94,231,255,'+p.a+')';
+    x.shadowBlur=p.r*5;x.shadowColor=x.fillStyle;x.fill();
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

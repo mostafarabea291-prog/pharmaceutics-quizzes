@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosage Forms — 35 High-Yield MCQs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF4F8;--bg2:#D3E8F1;--card:#FFFFFF;--ink:#0B2A3C;--mute:#5B7585;--line:#C9DDE7;--acc:#1767D6;--acc2:#0E9AA7;--ok:#0F9D6B;--okbg:#DDF5EB;--bad:#D6404E;--badbg:#FCE4E6;--liq:#2D9CDB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071A26;--bg2:#0B2433;--card:#0F2E40;--ink:#E6F3F9;--mute:#8FB0C2;--line:#1C4660;--acc:#5AA2FF;--acc2:#3CC8D4;--ok:#3DD6A0;--okbg:#0D3A33;--bad:#FF7A86;--badbg:#44202A;--liq:#3AA6E8}}
+:root[data-theme="dark"]{--bg:#071A26;--bg2:#0B2433;--card:#0F2E40;--ink:#E6F3F9;--mute:#8FB0C2;--line:#1C4660;--acc:#5AA2FF;--acc2:#3CC8D4;--ok:#3DD6A0;--okbg:#0D3A33;--bad:#FF7A86;--badbg:#44202A;--liq:#3AA6E8}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;letter-spacing:-.02em;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.beaker{flex:none;width:58px;height:74px}
+.top .t{flex:1;min-width:0}
+.top .t b{font:700 15px "Bricolage Grotesque",sans-serif;display:block}
+.top .t span{color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px;transition:width .5s}
+.score{font:700 15px "Bricolage Grotesque",sans-serif;text-align:right;color:var(--acc)}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;box-shadow:0 18px 40px -22px rgba(11,42,60,.35)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.pill{padding:3px 11px;border-radius:99px;font-weight:600;font-size:13px;border:1px solid}
+.p-V{color:var(--bad);border-color:var(--bad)}.p-H{color:var(--acc);border-color:var(--acc)}.p-M{color:var(--mute);border-color:var(--mute)}
+.q{font-size:clamp(21px,4.6vw,28px);font-weight:700;margin-bottom:22px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:13px 15px;transition:transform .15s,border-color .15s,background .15s}
+.opt:hover:not([disabled]){border-color:var(--acc);transform:translateX(3px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font:700 14px "Bricolage Grotesque",sans-serif}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:20px;border-radius:14px;padding:16px 18px;animation:rise .35s ease}
+.fb.ok{background:var(--okbg);border-left:5px solid var(--ok)}.fb.no{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb h3{font-size:18px;margin-bottom:4px}.fb p{margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:12px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:13px 24px;font-weight:600;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 10px 22px -12px var(--acc)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.hero h1{font-size:clamp(34px,8vw,54px);font-weight:800;margin-bottom:12px}
+.hero p{color:var(--mute);margin:0 0 22px;max-width:52ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stats b{font:800 22px "Bricolage Grotesque",sans-serif;display:block}.stats span{font-size:13px;color:var(--mute)}
+.ring{width:150px;height:150px;margin:0 auto 14px;display:block}
+.res{text-align:center}.res h2{font-size:30px;margin-bottom:6px}.res p{color:var(--mute);margin:0 0 6px}
+.rev{margin-top:26px;text-align:left}.rev h3{margin-bottom:10px;font-size:20px}
+.ri{border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px;background:var(--bg)}
+.ri b{display:block;margin-bottom:4px}.ri small{color:var(--mute);display:block;margin-top:5px;font-size:14px}.ri .a{color:var(--ok);font-weight:600}
+@media (max-width:480px){.card{padding:20px 16px}.beaker{width:46px;height:60px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubbles i{position:absolute;bottom:-60px;border-radius:50%;border:1.5px solid var(--acc);opacity:.0;animation:float linear infinite}
+@keyframes float{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.28}90%{opacity:.18}100%{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.wrap{position:relative;z-index:1}
+.card{animation:in .45s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--liq))}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.opt.ok{animation:pop .45s ease}.opt.no{animation:shake .4s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opt{box-shadow:0 1px 0 var(--line)}
+.opt:active:not([disabled]){transform:scale(.99)}
+.bub{animation:rise2 3s ease-in infinite}.bub:nth-of-type(2){animation-delay:1s}.bub:nth-of-type(3){animation-delay:2s}
+@keyframes rise2{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-44px);opacity:0}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:500}
+.how{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.how li{display:flex;gap:12px;align-items:flex-start;color:var(--mute)}
+.how b{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font:700 13px "Bricolage Grotesque",sans-serif}
+.hero h1{background:linear-gradient(120deg,var(--ink) 30%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.sg div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+.sg b{font:800 24px "Bricolage Grotesque",sans-serif;display:block;color:var(--acc)}.sg span{font-size:13px;color:var(--mute)}
+.strk{color:var(--acc2)}
+canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+
+</head>
+<body>
+<div class="bubbles" id="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top">
+    <svg class="beaker" viewBox="0 0 60 76" aria-hidden="true">
+      <defs><clipPath id="cp"><path d="M10 6h40v8l-3 4v44a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V18l-3-4z"/></clipPath></defs>
+      <g clip-path="url(#cp)"><rect id="liq" x="0" y="70" width="60" height="70" fill="var(--liq)" opacity=".85" style="transition:y .6s ease"/><circle class="bub" cx="22" cy="64" r="2.5" fill="#fff" opacity=".7"/><circle class="bub" cx="32" cy="66" r="2" fill="#fff" opacity=".7"/><circle class="bub" cx="40" cy="62" r="3" fill="#fff" opacity=".7"/><rect x="0" y="0" width="60" height="76" fill="var(--card)" opacity=".15"/></g>
+      <path d="M10 6h40v8l-3 4v44a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V18l-3-4z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M20 30h8M20 40h8M20 50h8" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    </svg>
+    <div class="t"><b>Dosage Forms</b><span id="sub">35 high-yield MCQs</span><div class="bar"><i id="pb"></i></div></div>
+    <div><div class="score" id="sc"></div><button class="tbtn" id="th" aria-label="Toggle theme">Theme</button></div>
+  </div>
+  <main id="app"></main>
+</div>
+<script>
+var Q=[
+["Classification of liquid dosage forms","V","Which of the following liquid dosage forms is classified as a monophasic liquid dosage form?",["Solutions","Suspensions","Colloids","Emulsions"],"Solutions are the monophasic liquid dosage form (one or more active ingredients dissolved in a vehicle to form a single phase). Suspensions, emulsions and colloids are polyphasic."],
+["Dispersed system phases","H","In a dispersed system, the substance that is distributed throughout the external medium is known as:",["The dispersed phase","The continuous phase","The external phase","The dispersion medium"],"The distributed substance is the dispersed (internal) phase; the surrounding medium is the continuous (external) phase."],
+["Particle-size classification","V","What is the characteristic particle size range of molecular dispersions?",["Lower than 1.0 nm","Between 1 nm and 1 μm","Greater than 1 μm","Exactly 10 μm"],"Molecular dispersions are below 1.0 nm, colloidal dispersions range from 1 nm to 1 μm, and coarse dispersions exceed 1 μm."],
+["Coarse dispersions","H","Which dispersion type is characterized by particle sizes greater than 1 μm, including suspensions and emulsions?",["Coarse dispersions","Molecular dispersions","Colloidal dispersions","Microemulsions"],"Coarse dispersions have particles larger than 1 μm and include suspensions and emulsions."],
+["Definition of colloids","M","How are colloids defined according to their particle size and physical behavior?",["Finely divided particles of less than about 1 μm dispersed in a continuous medium so that they neither settle rapidly nor filter easily","Particles greater than 1 μm that settle rapidly and are easily filtered","Liquid-in-liquid dispersions forming two distinct visible phases","Solid active ingredients suspended in a vehicle and requiring shaking before use"],"Colloids are finely divided particles (less than about 1 μm) dispersed in a continuous medium in a way that prevents easy filtration or rapid settling."],
+["Definition of solutions","V","Pharmaceutical solutions are best defined as:",["Clear liquid preparations containing one or more active ingredients dissolved in a suitable vehicle","Two-phase systems in which one liquid is dispersed throughout another in small particles","Liquid preparations containing solid active ingredients suspended in a vehicle","Solid dispersions in which both solute and solvent are solids"],"Solutions are clear, monophasic liquid preparations in which the active ingredient(s) are dissolved in a suitable vehicle."],
+["Solid dispersions","M","What is the primary purpose of solid dispersions in pharmaceutical formulation?",["To improve the bioavailability of poorly soluble drugs","To prolong the release of water-insoluble drugs over extended periods","To convert liquid propellants into aerosol systems under pressure","To eliminate the need for any solvent system during manufacturing"],"In solid dispersions (solute and solvent both solid) the drug is present as a molecular dispersion with a fast absorption rate, improving the bioavailability of poorly soluble drugs."],
+["Gases in liquids","M","Solutions of gases in liquids are characteristic of which pharmaceutical system?",["Aerosols","Ophthalmic drops","Emulsions","Enemas"],"Solutions of gases in liquids are characteristic of aerosols, where the propellant gas is dissolved or dispersed in the solvent under pressure."],
+["Advantages of oral solutions","V","Which of the following is a primary advantage of pharmaceutical solutions as an oral dosage form?",["The drug is immediately available for absorption without prior dissolution","They require rigorous shaking before every dose","They eliminate chemical instability by hydrolysis","They are compact, lightweight and immune to breakage"],"Unlike solid forms, solutions need no dissolution step, so absorption and onset of action are faster. Shaking is unnecessary, stability is often reduced, and solutions are bulky and breakable."],
+["Flexibility and administration","H","Which feature distinguishes oral solutions with regard to patient compliance and dosing?",["They facilitate swallowing in difficult cases such as infants or the elderly","They require technical accuracy and a measuring device","They effectively mask any unpleasant drug taste","They have a longer shelf-life than equivalent solid dosage forms"],"Solutions ease swallowing for infants and the elderly and allow flexible dosing by volume. Measuring devices are a disadvantage, taste masking is difficult, and shelf-life is shorter than for solids."],
+["Stability of solutions","V","Drug stability in pharmaceutical solutions is often reduced through which degradation pathways?",["Solvolysis, hydrolysis or oxidation","Precipitation, flocculation and coalescence","Sublimation, melting-point depression and vaporization","Ion exchange, chelation and crystal growth"],"Stability in solution is often reduced by solvolysis, hydrolysis or oxidation, giving shorter expiry dates than equivalent solid dosage forms."],
+["Classification by vehicle","H","According to their vehicle, pharmaceutical solutions are classified into which two categories?",["Aqueous and non-aqueous solutions","Molecular and colloidal solutions","Oral and parenteral solutions","Monophasic and polyphasic solutions"],"Solutions are classified by vehicle into aqueous solutions and non-aqueous solutions."],
+["Water as a vehicle","V","Which property of water makes it the most widely used vehicle, allowing dissolution of a wide range of ionizable materials?",["High dielectric constant","Low boiling point","High lipophilicity","Complete chemical selectivity"],"Water’s high dielectric constant ensures dissolution of many ionizable materials, together with physiological compatibility and lack of toxicity."],
+["Disadvantage of water","H","What is a major disadvantage of using water as a pharmaceutical vehicle?",["Its lack of selectivity, allowing unwanted inorganic and organic impurities","Its extreme toxicity and lack of physiological compatibility","Its very low dielectric constant, which prevents ionic dissociation","Its inability to dissolve any ionizable materials"],"Water’s big disadvantage is its lack of selectivity, so aqueous solutions can contain unwanted inorganic salts and organic impurities."],
+["Types of pharmaceutical water","V","Which type of water is the preferred and most commonly used vehicle for oral solutions?",["Purified Water USP","Water for injection","Potable water","Tap water"],"Purified Water USP is the preferred, most commonly used vehicle for oral solutions. Tap or potable water should never be used."],
+["Tap water","H","Why must tap (potable) water be avoided in preparing pharmaceutical solutions?",["It carries the possibility of chemical incompatibilities","It has an excessively high dielectric constant","It leaves more than 10 mg of solid residue per 100 ml","It is produced exclusively by reverse osmosis"],"Tap water should not be used in any circumstance because of the possibility of chemical incompatibilities within the formulation."],
+["Purified Water USP limits","V","What is the solid-residue limit (after evaporation) for Purified Water USP?",["Less than 1 mg per 100 ml","Less than 0.1 mg per 10 ml","Less than 10 mg per 100 ml","Less than 5 mg per 50 ml"],"Purified Water USP leaves less than 1 mg of solid residue per 100 ml of evaporated sample."],
+["Restriction on purified water","H","For which preparation must Purified Water USP NOT be used?",["Parenteral formulations","Oral solutions","Topical liquid preparations","Ophthalmic solutions"],"Purified Water USP must not be used for parenteral formulations, which require water for injection."],
+["Production of purified water","V","By which methods is purified water normally produced?",["Ion exchange treatment, reverse osmosis or distillation","Multiple-effect still distillation only","Chlorination and filtration of potable water","Solubilization with cationic surfactants"],"Purified water is normally produced by ion exchange treatment, reverse osmosis or distillation."],
+["Ion exchange principle","V","In ion exchange treatment of water, how are calcium and magnesium cations removed?",["By adsorption on an ion exchange resin that releases sodium ions","By forcing water through a membrane with very fine pores","By distillation in a multiple-effect still","By precipitation with chloride anions"],"Ca²⁺ and Mg²⁺ are adsorbed on an ion exchange resin, which releases sodium ions into the water."],
+["Reverse osmosis principle","H","What is the core mechanism of water purification by reverse osmosis?",["Forcing water through a membrane with very fine pores, leaving salts and impurities behind","Adsorbing calcium and magnesium cations onto a resin","Boiling water and condensing the vapor in a multiple-effect still","Precipitating impurities with insoluble complexing agents"],"Reverse osmosis forces water through a membrane with very fine pores, leaving salts and impurities behind."],
+["Water for injection production","V","How is Water for Injection usually produced from purified water?",["By distillation in a multiple-effect still","By reverse osmosis through a semipermeable membrane","By ion exchange with sodium-releasing resins","By chemical sterilization with antimicrobial preservatives"],"Water for injection is usually produced by distillation of purified water using a multiple-effect still."],
+["Uses of water for injection","H","What is the primary designated use of Water for Injection?",["Manufacturing parenteral products, or dissolving/diluting parenteral preparations before use","Manufacturing oral solutions and syrups","General cleaning of glassware and equipment","Formulating topical and ophthalmic suspensions"],"Water for injection is used to manufacture parenteral products and to dissolve or dilute parenteral preparations before use."],
+["Storage of water for injection","M","How must Water for Injection be stored?",["In sterile containers that do not interact or interfere, protecting the water from contamination","In open glass containers exposed to clean-room air","In metal containers treated with calcium and magnesium salts","In non-sterile plastic vessels at room temperature without seals"],"Water for injection should be kept in sterile containers that do not interact or interfere, and that protect the water from any contamination."],
+["Solubility and melting point","V","What is the relationship between melting points and solubilities of a chemically related series of therapeutic agents?",["They are inversely related","They are directly proportional","They show no correlation","They are exponentially proportional"],"The solubilities of a chemically related series of therapeutic agents are inversely related to their melting points."],
+["Hydrophilic substituents","V","How does the presence of hydrophilic groups (such as –OH, –COO⁻ or ammonium ion) affect the solubility of a therapeutic agent?",["It increases solubility","It decreases solubility by increasing molecular weight","It has no effect on aqueous solubility","It converts the compound into a non-aqueous solution"],"Agents with hydrophilic groups (OH, COO⁻, ammonium ion) are more soluble than those with lipophilic substituents."],
+["Lipophilic substituents","H","Which substituent groups on a therapeutic agent contribute to lower aqueous solubility?",["Methyl, ethyl, ethoxy or chlorine groups","Hydroxyl (–OH) groups","Carboxylate (–COO⁻) groups","Ammonium ions"],"Lipophilic substituents such as methyl, ethyl, ethoxy or chlorine groups give lower solubility than hydrophilic groups."],
+["Substituent position","H","Besides the type of substituent group, which other structural feature directly affects a therapeutic agent’s solubility?",["The substituent position","The optical rotation angle","The container material and closure type","The method of water purification used"],"Solubility is directly affected by both the type of chemical substituent groups and the substituent position."],
+["Order of dispersion sizes","M","Which option orders disperse systems from smallest to largest particle size?",["Molecular → Colloidal → Coarse","Coarse → Colloidal → Molecular","Colloidal → Molecular → Coarse","Molecular → Coarse → Colloidal"],"Molecular (<1.0 nm), colloidal (1 nm–1 μm), coarse (>1 μm)."],
+["Emulsions","M","How are emulsions defined among liquid dosage forms?",["Two-phase systems in which one liquid is dispersed throughout another in small particles","Clear liquids with active ingredients dissolved in a vehicle","Solid-in-liquid dispersions requiring frequent shaking","Systems of particles smaller than 1 nm dissolved molecularly"],"Emulsions are liquid-in-liquid dispersions: two-phase systems in which one liquid is dispersed throughout another as small particles."],
+["Suspensions","M","Suspensions are characterized as which type of dispersion?",["Solid-in-liquid dispersions","Liquid-in-liquid dispersions","Molecular dispersions of gases in liquids","Monophasic aqueous solutions"],"Suspensions are solid-in-liquid dispersions containing one or more active ingredients suspended in a suitable vehicle."],
+["Taste of solutions","H","Why is taste masking often difficult when formulating pharmaceutical solutions?",["Adding a flavoring agent does not always succeed in masking unpleasant taste","Flavoring agents can never be added to aqueous solutions","Solutions require solid excipients that bind taste receptors","Drugs in solution bind macromolecular polymers that enhance bitterness"],"Masking unpleasant taste is a recognized disadvantage of solutions, and adding a flavoring agent is not always successful."],
+["Handling of solutions","M","Which is a practical transportation and handling disadvantage of solutions compared with solid dosage forms?",["They are bulky, difficult to transport and prone to breakage","They require rigorous shaking before each dose","They have exceptionally high melting points that hinder packaging","They cannot be dispensed in glass or plastic bottles"],"Solutions are bulky, difficult to transport and prone to breakage, unlike compact tablets or capsules."],
+["Poorly soluble drugs","M","What strategy may be necessary for poorly soluble drugs intended for solution dosage forms?",["Altering the vehicle or drug form (for example, free alkaloid or its salt)","Converting the solution into a coarse suspension without a vehicle","Raising the melting point of the solute indefinitely","Removing all hydrophilic functional groups from the molecule"],"For poorly soluble drugs it may be necessary to alter the vehicle or drug form (e.g., free alkaloid or its salt) to obtain a convenient preparation."],
+["Summary of solutions","H","Which statement about pharmaceutical solutions is entirely accurate?",["They give rapid, high absorption because the drug is available without prior dissolution","They have a longer shelf-life than solids because of superior stability against solvolysis","They always require vigorous shaking to ensure dose uniformity","They use tap water as the standard vehicle to prevent incompatibilities"],"Absorption is rapid because no dissolution step is needed. Stability is often reduced, shaking is unnecessary, and tap water is prohibited."]
+];
+var PL={V:"Very high priority",H:"High priority",M:"Moderate priority"},L="ABCD";
+var app=document.getElementById("app"),pb=document.getElementById("pb"),sc=document.getElementById("sc"),liq=document.getElementById("liq"),sub=document.getElementById("sub");
+var S={ord:[],i:0,score:0,miss:[],sel:null,opts:[],streak:0,best:0,t0:0};
+function sline(d){return "Score "+S.score+"/"+d+(S.streak>1?' · <span class="strk">Streak '+S.streak+"</span>":"")}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function prog(done,total){var p=total?done/total:0;pb.style.width=(p*100)+"%";liq.setAttribute("y",String(70-62*p))}
+function home(){
+  prog(0,1);sc.textContent="";sub.textContent="35 high-yield MCQs";
+  
+  app.innerHTML='<section class="card hero"><h1>Test what the exam will test</h1><p>Liquid dosage forms, dispersed systems, solutions and pharmaceutical water. Answer, learn why, and watch the beaker fill as you progress.</p><div class="chips"><span class="chip">35 questions</span><span class="chip">Instant explanations</span><span class="chip">Shuffled options</span></div><ul class="how"><li><b>1</b><span>Pick an answer by tapping it or pressing A–D.</span></li><li><b>2</b><span>Read why it is right or wrong before moving on.</span></li><li><b>3</b><span>Finish, then retry only the questions you missed.</span></li></ul><div class="row" style="margin-top:0;justify-content:flex-start"><button class="btn" id="s1">Start in order</button><button class="btn ghost" id="s2">Shuffle questions</button></div></section>';
+  document.getElementById("s1").onclick=function(){start(Q.map(function(_,i){return i}))};
+  document.getElementById("s2").onclick=function(){start(shuf(Q.map(function(_,i){return i})))};
+}
+function start(ord){S={ord:ord,i:0,score:0,miss:[],sel:null,opts:[],streak:0,best:0,t0:Date.now()};show()}
+function show(){
+  var n=S.ord[S.i],q=Q[n];S.sel=null;
+  S.opts=shuf([0,1,2,3]);
+  prog(S.i,S.ord.length);sc.innerHTML=sline(S.i);sub.textContent="Question "+(S.i+1)+" of "+S.ord.length;
+  var h='<section class="card"><div class="meta"><span class="pill p-'+q[1]+'">'+PL[q[1]]+'</span><span>'+esc(q[0])+'</span></div><h2 class="q">'+esc(q[2])+'</h2><div class="opts" role="group" aria-label="Answer options">';
+  S.opts.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(q[3][o])+'</span></button>'});
+  h+='</div><div id="fb" aria-live="polite"></div><div class="row" id="nx" hidden><button class="btn ghost" id="qt">End quiz</button><button class="btn" id="nb">'+(S.i+1==S.ord.length?"See results":"Next question")+'</button></div></section>';
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.getAttribute("data-k"))}});
+  window.scrollTo({top:0});
+}
+function pick(k){
+  if(S.sel!==null)return;S.sel=k;
+  var n=S.ord[S.i],q=Q[n],good=S.opts[k]===0,btns=app.querySelectorAll(".opt");
+  btns.forEach(function(b,j){b.disabled=true;if(S.opts[j]===0)b.classList.add("ok");else if(j===k)b.classList.add("no");else b.classList.add("dim")});
+  if(good){S.score++;S.streak++;if(S.streak>S.best)S.best=S.streak}else{S.miss.push(n);S.streak=0}
+  sc.innerHTML=sline(S.i+1);
+  document.getElementById("fb").innerHTML='<div class="fb '+(good?"ok":"no")+'"><h3>'+(good?"Correct":"Not quite")+'</h3><p>'+esc(q[4])+'</p></div>';
+  var nx=document.getElementById("nx");nx.hidden=false;
+  document.getElementById("nb").onclick=next;document.getElementById("nb").focus({preventScroll:true});
+  document.getElementById("qt").onclick=function(){S.ord=S.ord.slice(0,S.i+1);next()};
+}
+function next(){S.i++;if(S.i>=S.ord.length)end();else show()}
+function end(){
+  var t=S.ord.length,p=Math.round(S.score/t*100);prog(1,1);sc.textContent="Score "+S.score+"/"+t;sub.textContent="Finished";var sec=Math.round((Date.now()-S.t0)/1000),tm=Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);
+  var msg=p>=90?"Outstanding command of the material.":p>=75?"Strong result. Review the misses below.":p>=50?"Solid base. Focus on the topics below.":"Re-read the lecture, then retry the missed questions.";
+  var r=2*Math.PI*60,off=r*(1-p/100);
+  var h='<section class="card res"><svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+r+'" stroke-dashoffset="'+off+'" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="var(--ink)">'+p+'%</text></svg><h2>'+S.score+' of '+t+' correct</h2><p>'+msg+'</p><div class="sg"><div><b>'+tm+'</b><span>time</span></div><div><b>'+S.best+'</b><span>best streak</span></div><div><b>'+S.miss.length+'</b><span>to review</span></div></div><div class="row" style="justify-content:center">';
+  if(S.miss.length)h+='<button class="btn" id="rm">Retry '+S.miss.length+' missed</button>';
+  h+='<button class="btn ghost" id="ra">New attempt</button></div>';
+  if(S.miss.length){h+='<div class="rev"><h3>Review your misses</h3>';S.miss.forEach(function(n){var q=Q[n];h+='<div class="ri"><b>'+esc(q[2])+'</b><span class="a">'+esc(q[3][0])+'</span><small>'+esc(q[4])+'</small></div>'});h+='</div>'}
+  app.innerHTML=h+'</section>';
+  var rm=document.getElementById("rm");if(rm)rm.onclick=function(){start(shuf(S.miss))};
+  document.getElementById("ra").onclick=home;window.scrollTo({top:0});if(p>=75)confetti();
+}
+document.addEventListener("keydown",function(e){
+  var k=e.key.toLowerCase(),m=L.toLowerCase().indexOf(k);if(m<0&&k>="1"&&k<="4")m=+k-1;
+  if(m>=0&&document.getElementById("fb")&&S.sel===null&&S.ord.length&&S.i<S.ord.length&&app.querySelector(".opt"))pick(m);
+  else if(e.key==="Enter"&&S.sel!==null){var b=document.getElementById("nb");if(b&&document.activeElement!==b)b.click()}
+});
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme");var dark=d?d==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",dark?"light":"dark")};
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=document.createElement("canvas");c.className="cf";document.body.appendChild(c);
+  var x=c.getContext("2d"),w=c.width=innerWidth,h=c.height=innerHeight,cols=["#1767D6","#0E9AA7","#2D9CDB","#0F9D6B","#F2B84B","#E8505B"],P=[];
+  for(var i=0;i<140;i++)P.push({x:Math.random()*w,y:-20-Math.random()*h*.6,r:4+Math.random()*6,vx:-1.5+Math.random()*3,vy:2+Math.random()*4,a:Math.random()*6,va:-.2+Math.random()*.4,c:cols[i%6]});
+  var t0=performance.now();
+  (function f(t){x.clearRect(0,0,w,h);P.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.a+=q.va;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.r,-q.r/2,q.r*2,q.r);x.restore()});
+  if(t-t0<3600)requestAnimationFrame(f);else c.remove()})(t0);
+}
+(function(){var b=document.getElementById("bg"),h="";for(var i=0;i<14;i++){var z=10+Math.random()*34;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:-'+(Math.random()*20)+'s"></i>'}b.innerHTML=h})();
+home();
+</script>
+</body>
+</html>

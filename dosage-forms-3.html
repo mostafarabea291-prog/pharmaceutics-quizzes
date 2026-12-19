@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dosage Form 1 — Quiz on Lecture 3</title>
+<style>
+:root{
+  --bg:#070b1a; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+  --txt:#eef1ff; --mut:#9aa4c7; --a:#7c5cff; --b:#22d3ee; --ok:#22c55e; --bad:#ef4444; --gold:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 14s ease-in-out infinite}
+.o1{width:520px;height:520px;background:#6d28d9;top:-140px;left:-120px}
+.o2{width:480px;height:480px;background:#0891b2;bottom:-160px;right:-120px;animation-delay:-5s}
+.o3{width:340px;height:340px;background:#db2777;top:40%;left:55%;opacity:.3;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.12)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.mol{position:absolute;font-size:34px;opacity:.12;animation:drift 18s linear infinite}
+@keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.screen{display:none;width:100%;max-width:820px;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+.screen.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+
+/* cover */
+.cover{padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;background:linear-gradient(135deg,var(--a),var(--b),#f472b6,var(--a));background-size:300% 300%;animation:borderflow 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes borderflow{to{background-position:300% 0}}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border-radius:99px;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.5);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#cfc4ff}
+.pill-icon{font-size:76px;margin:26px 0 6px;display:inline-block;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(124,92,255,.7))}
+@keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
+h1{font-size:clamp(40px,8vw,74px);line-height:1.02;font-weight:900;letter-spacing:-.02em;background:linear-gradient(120deg,#fff 10%,#b9a8ff 45%,#22d3ee 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:14px;font-size:clamp(20px,3.4vw,30px);font-weight:600;color:#dfe5ff}
+.sub b{color:var(--gold)}
+.desc{margin:18px auto 0;max-width:560px;color:var(--mut);line-height:1.65;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 34px}
+.chip{padding:12px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;color:#dbe1ff}
+.chip b{display:block;font-size:24px;color:#fff}
+.btn{cursor:pointer;border:0;font:inherit;font-weight:700;color:#fff;padding:16px 38px;border-radius:16px;font-size:18px;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 12px 34px rgba(124,92,255,.5);transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 44px rgba(34,211,238,.45)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none}
+.hint{margin-top:22px;font-size:12.5px;color:var(--mut)}
+kbd{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.stat{padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.stat.sc{color:var(--ok)} .stat.tm{color:var(--b)}
+.bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b),#f472b6);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.qcard{padding:34px 32px}
+.qn{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--b);font-weight:700;margin-bottom:12px}
+.qt{font-size:clamp(18px,2.6vw,23px);line-height:1.5;font-weight:650}
+.opts{display:grid;gap:12px;margin-top:26px}
+.opt{display:flex;align-items:flex-start;gap:14px;text-align:left;cursor:pointer;font:inherit;color:var(--txt);padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid var(--line);transition:.22s;line-height:1.5;font-size:15.5px}
+.opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--a);background:rgba(124,92,255,.14)}
+.opt .l{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.09);transition:.22s}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.16);animation:pop .4s}
+.opt.ok .l{background:var(--ok);color:#04210f}
+.opt.no{border-color:var(--bad);background:rgba(239,68,68,.16);animation:shake .45s}
+.opt.no .l{background:var(--bad)}
+.opt.dim{opacity:.45}
+@keyframes pop{50%{transform:scale(1.025)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.exp{display:none;margin-top:22px;padding:16px 18px;border-radius:16px;border-left:4px solid var(--gold);background:rgba(251,191,36,.09);line-height:1.6;font-size:14.5px;color:#fde9a8;animation:in .4s}
+.exp.show{display:block}
+.exp strong{color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.nav .btn{padding:13px 30px;font-size:16px}
+.nav .btn[disabled]{opacity:.35;pointer-events:none}
+
+/* results */
+.res{padding:44px 34px;text-align:center}
+.ring{position:relative;width:210px;height:210px;margin:20px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center}
+.ring .n b{font-size:54px;line-height:1}
+.ring .n span{color:var(--mut);font-size:14px}
+.verdict{font-size:30px;font-weight:800;margin-top:6px}
+.vmsg{color:var(--mut);margin-top:8px}
+.rstats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.review{margin-top:30px;text-align:left;display:grid;gap:10px;max-height:380px;overflow:auto;padding-right:6px}
+.ri{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.55}
+.ri.w{border-left:4px solid var(--bad)} .ri.r{border-left:4px solid var(--ok)}
+.ri small{color:var(--mut);display:block;margin-top:4px}
+.review::-webkit-scrollbar{width:8px}.review::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:9px}
+#conf{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media(max-width:560px){.cover{padding:40px 20px}.qcard{padding:24px 18px}.opt:hover:not(:disabled){transform:none}}
+</style>
+<style id="portal-compat">html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#portal-back-link:hover{opacity:.92;transform:translateY(-1px)}@media(max-width:480px){#portal-back-link{padding:6px 11px;font-size:12px}}</style>
+</head>
+<body>
+<a href="../index.html" id="portal-back-link" style="position:fixed;top:max(12px,env(safe-area-inset-top,12px));left:12px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(10,16,32,0.72);color:#f1f5ff;border:1px solid rgba(255,255,255,0.22);font:600 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,0.22);-webkit-tap-highlight-color:transparent;">← All Quizzes</a>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
+<span class="mol" style="left:8%;animation-delay:0s">⚗️</span><span class="mol" style="left:30%;animation-delay:-6s">💊</span><span class="mol" style="left:62%;animation-delay:-11s">🧪</span><span class="mol" style="left:88%;animation-delay:-3s">💧</span></div>
+<canvas id="conf"></canvas>
+<main>
+
+<section class="screen active" id="cover">
+  <div class="glass cover">
+    <span class="badge">💊 Pharmaceutics • Solubilization</span><br>
+    <span class="pill-icon">⚗️</span>
+    <h1>Dosage Form 1</h1>
+    <p class="sub">Quiz on <b>Lecture 3</b></p>
+    <p class="desc">Complexation, derivatives &amp; non-aqueous solvents — fixed oils, alcohols, glycols, DMSO and more. Test yourself with 30 exam-focused questions and get instant explanations.</p>
+    <div class="chips">
+      <div class="chip"><b>30</b>Questions</div>
+      <div class="chip"><b>4</b>Choices each</div>
+      <div class="chip"><b>⚡</b>Instant feedback</div>
+      <div class="chip"><b>🏆</b>Final score</div>
+    </div>
+    <button class="btn" id="start">Start Quiz →</button>
+    <p class="hint">Tip: press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to answer and <kbd>Enter</kbd> for next.</p>
+  </div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="top">
+    <span class="stat" id="cnt">1 / 30</span>
+    <div class="bar"><i id="prog"></i></div>
+    <span class="stat sc" id="score">✔ 0</span>
+    <span class="stat tm" id="time">⏱ 00:00</span>
+  </div>
+  <div class="glass qcard">
+    <span class="qn" id="qn">Question 1</span>
+    <div class="qt" id="qt"></div>
+    <div class="opts" id="opts"></div>
+    <div class="exp" id="exp"></div>
+    <div class="nav"><span class="stat" id="streak">🔥 Streak 0</span><button class="btn" id="next" disabled>Next →</button></div>
+  </div>
+</section>
+
+<section class="screen" id="result">
+  <div class="glass res">
+    <span class="badge">Quiz complete</span>
+    <div class="ring">
+      <svg width="210" height="210" viewBox="0 0 210 210"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle cx="105" cy="105" r="90" stroke="rgba(255,255,255,.1)" stroke-width="16" fill="none"/>
+        <circle id="arc" cx="105" cy="105" r="90" stroke="url(#g)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="565.5" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="n"><b id="pct">0%</b><span id="frac">0 / 30</span></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <p class="vmsg" id="vmsg"></p>
+    <div class="rstats"><span class="stat sc" id="rc">✔ 0 correct</span><span class="stat" style="color:#fca5a5" id="rw">✖ 0 wrong</span><span class="stat tm" id="rt">⏱ 00:00</span></div>
+    <div class="row"><button class="btn" id="retry">↻ Try again</button><button class="btn ghost" id="retryw">Retry wrong only</button><button class="btn ghost" id="tog">Show review</button></div>
+    <div class="review" id="review" style="display:none"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const Q=[
+["When a poorly soluble therapeutic agent forms a solubilizing intermolecular complex with a hydrophilic polymer, why is the complex generally unable to cross biological lipid membranes directly?",["Because the complex acquires a permanent net positive electrostatic charge.","Because the complex undergoes rapid oxidation upon contact with physiological fluids.","Because most solubilizing complexes are macromolecular entities that lack membrane permeability.","Because the complex irreversibly denatures lipid bilayer transport proteins."],2,"Most solubilizing complexes (e.g. drug–PVP or drug–surfactant) are macromolecular entities that cannot cross lipid membranes directly due to their bulky size."],
+["What is the fundamental requirement for a drug-polymer complex to exert a therapeutic response in biological systems?",["The complexation reaction must be easily reversible to release free active drug upon contact with biological fluids.","The complex must form an irreversible covalent bond that resists enzymatic hydrolysis.","The complex must possess an HLB value less than 3 to dissolve in cell membranes.","The complex must precipitate completely prior to systemic absorption."],0,"Complex formation must be easily reversible so free, active drug is released during or before contact with biological fluids."],
+["Betadine is a commercially successful pharmaceutical complexation system. Which component is complexed with iodine to enhance its aqueous solubility?",["5% Sodium lauryl sulfate","Propylene glycol in simple syrup","Potassium ricinoleate soap","10–15% Polyvinylpyrrolidone (PVP) solution"],3,"Betadine = iodine complexed with a 10–15% PVP solution (povidone-iodine)."],
+["To enhance the aqueous solubility of organic salicylates and benzoates through intermolecular complexation, which class of compounds is incorporated into the formulation?",["Fixed vegetable triglycerides","Xanthines such as theophylline or caffeine","Secondary aliphatic glycols","Volatile ethereal anesthetics"],1,"Salicylates and benzoates are solubilized by complexation with xanthines (theophylline, caffeine) or carbazochrome."],
+["Water-soluble parenteral derivatives of hydrophobic steroid hormones (such as hydrocortisone, prednisolone, and betamethasone) are prepared by synthesizing which chemical species?",["Sodium phosphate salts","Catechol pivalate esters","Quaternary pyridinium complexes","Insoluble zinc suspensions"],0,"Sodium phosphate derivatives (e.g. hydrocortisone sodium phosphate) give water-soluble steroid injections."],
+["Chloramphenicol sodium succinate is formulated as an aqueous parenteral solution for intravenous injection in meningitis. Which statement regarding its intrinsic antibacterial activity is correct?",["It possesses ten-fold higher in vitro antibacterial potency than parent chloramphenicol.","It acts as an irreversible alkylating agent on bacterial ribosomes.","It has no antibacterial activity of its own and must be converted back to free chloramphenicol in vivo.","It exhibits bactericidal action only when mixed with ethanol cosolvents."],2,"It is an inactive, soluble derivative suitable for IV use that is converted back to active chloramphenicol in vivo."],
+["Progressive particle size reduction generally increases dissolution rate and solubility. However, when solid particles are micronized to extremely small radii, solubility unexpectedly decreases. What physical mechanisms account for this reversal?",["Rapid chemical oxidation and polymorphic transition into an insoluble crystalline hydrate.","Spontaneous micellar entrapment and lowering of the dielectric constant.","Enzymatic degradation by local mucosal esterases.","Generation of electrostatic charges and entrapment of air, which decreases particle wettability."],3,"At very small radii, electrostatic charge generation and air entrapment reduce wettability, so solubility falls."],
+["What is the primary rationale for formulating a therapeutic agent as a non-aqueous solution rather than an aqueous system?",["To eliminate the need for sterile processing in parenteral preparations.","To prevent chemical instability (such as rapid hydrolysis) or to achieve slow-release depot therapy.","To increase the dielectric constant of the solvent vehicle above 100.","To mask the taste of pediatric syrup formulations without adding sweetening agents."],1,"Non-aqueous solutions are used when drugs are unstable in water (e.g. hydrolysis) or when slow depot release is desired."],
+["How does an intramuscular injection of testosterone propionate in an oily non-aqueous vehicle achieve prolonged depot release in muscle tissue?",["The oily solution remains as a discrete entity in muscle tissue, releasing the drug slowly into surrounding tissue fluids by partitioning.","The oil rapidly mixes with tissue fluids, causing instantaneous systemic precipitation of the drug.","The oil forms an irreversible covalent complex with muscle glycogen.","The oil is actively taken up by lymphatic macrophage endocytosis within seconds."],0,"Oily IM solutions stay as a discrete depot in muscle and release the drug slowly into tissue fluids by partitioning."],
+["In pharmaceutical formulation, how does the range of permissible non-aqueous solvents compare across different administration routes?",["Parenteral products offer the widest selection of non-aqueous solvents.","Oral products permit the use of volatile organic solvents restricted from topical use.","External topical applications offer the broadest choice of solvents, while parenteral choices are the most severely restricted.","Solvents used for intraspinal injections have fewer toxicity constraints than topical lotions."],2,"There is a greater choice of solvents for external products than internal ones, and parenteral choices are limited even further."],
+["Fixed vegetable oils used as pharmaceutical solvents consist primarily of fatty acid esters of glycerol (triglycerides). What chemical feature leads to rancidity during storage?",["Complete saturation of all carbon-carbon bonds in the fatty acid chains.","Presence of unsaturation (double bonds) within the fatty acid chains.","High concentration of water-soluble sodium succinate salts.","Complexation with xanthine ring structures."],1,"Unsaturation (double bonds) in the fatty acid chains is what causes rancidity."],
+["Why is Almond Oil specifically chosen as the solvent vehicle for Oily Phenol Injection (5% w/v) in the treatment of haemorrhoids?",["Because almond oil reacts with phenol to form an ester prodrug.","Because almond oil increases the volatility of phenol to prevent localized tissue contact.","Because almond oil converts phenol into a water-soluble sodium phosphate salt.","Because aqueous phenol solutions are caustic to tissues, making water an unsuitable vehicle."],3,"Aqueous phenol solutions are caustic to tissues, so almond oil is used for the 5% w/v oily phenol injection."],
+["Which fixed vegetable oil is specifically utilized as the solvent vehicle in miconazole antifungal eye drops?",["Castor oil","Corn oil","Soya oil","Sesame oil"],0,"Castor oil is the solvent vehicle in miconazole eye drops."],
+["Ethyl oleate is a synthetic fatty acid ester formed from oleic acid and ethanol. What specific physical advantage does Ethyl Oleate offer over natural vegetable oils for intramuscular depot injections?",["It possesses a significantly higher boiling point that prevents in vivo evaporation.","It is completely miscible with aqueous gastric juices for oral delivery.","It is less viscous than natural fixed oils, making it easier to administer via intramuscular injection.","It acts as a irreversible neuromuscular blocking agent."],2,"Ethyl oleate is less viscous than fixed vegetable oils, so it is easier to inject IM (e.g. ergocalciferol, testosterone propionate)."],
+["Benzyl benzoate is an ester of benzyl alcohol and benzoic acid. What is its major application as a pharmaceutical solvent vehicle?",["Vehicle for oral antacid suspensions containing aluminum hydroxide.","Solvent for Dimercaprol injection, used in the treatment of heavy metal poisoning.","Cosolvent for topical salicylic acid cooling lotions.","Ophthalmic vehicle for antibiotic eye drops."],1,"Benzyl benzoate is the solvent for Dimercaprol injection used in heavy metal poisoning."],
+["Why is Coconut Oil occasionally employed as a non-aqueous solvent for certain antibiotic formulations?",["To increase the rate of renal excretion of the antibiotic.","To provide a high concentration of ethyl alcohol for antimicrobial synergy.","To induce immediate micellar solubilization in human tears.","To protect antibiotics that would otherwise hydrolyze rapidly in aqueous systems."],3,"Coconut oil is used for antibiotics that would otherwise hydrolyze rapidly in aqueous systems."],
+["At what minimum concentration does Ethyl Alcohol (Ethanol) exhibit inherent antimicrobial activity in pharmaceutical preparations?",["Greater than 15% v/v","Greater than 0.1% v/v","Exactly 2% v/v","Between 0.5% and 3.0% v/v"],0,"Ethanol shows antimicrobial activity at concentrations greater than 15% v/v."],
+["When applied topically in salicylic acid lotion, how does Ethyl Alcohol produce a characteristic cooling sensation on the skin?",["By chemical endothermic reaction with stratum corneum keratin.","By stimulating subcutaneous cold-sensing pain receptors directly.","Through its rapid rate of evaporation from the skin surface after application.","By inducing localized vasoconstriction via adrenergic receptor agonism."],2,"Rapid evaporation of ethanol from the skin surface produces the cooling effect."],
+["Isopropyl alcohol (isopropanol) is a secondary alcohol used externally as a solvent for diclophane (diclofenac). What is its main formulation advantage over ethyl alcohol?",["It can be injected intravenously without systemic toxicity.","It is less likely to be abused than ethanol.","It is completely non-flammable under all storage conditions.","It increases the aqueous solubility of water-soluble sodium salts."],1,"Isopropyl alcohol is used externally (e.g. for diclophane) and is less likely to be abused than ethanol."],
+["Glycols are dihydric alcohols containing two hydroxyl groups per molecule and are generally restricted from internal use due to toxicity. Which glycol is a major exception, used safely internally/parenterally as a cosolvent for Digoxin and Phenobarbital Injections?",["Propylene glycol (propane-1,2-diol)","Diethylene glycol monoethyl ether","Ethylene glycol","Polyethylene glycol 4000"],0,"Propylene glycol (propane-1,2-diol) is the dihydric glycol used internally and parenterally as a cosolvent in digoxin and phenobarbital injections."],
+["Glycerol (glycerin) is a polyhydric alcohol used as a cosolvent with water in oral pharmaceutical solutions. How many hydroxyl groups are present per molecule of glycerol?",["1 hydroxyl group","2 hydroxyl groups","4 hydroxyl groups","3 hydroxyl groups"],3,"Glycerol is a trihydric alcohol: 3 hydroxyl groups per molecule."],
+["Dimethylsulphoxide (DMSO) is a highly polar non-aqueous solvent. What is its principal physiological effect when used as a pharmaceutical vehicle?",["It acts as a potent systemic buffer that maintains solution pH at 7.4.","It forms an insoluble skin barrier that prevents systemic drug absorption.","It aids the penetration of therapeutic agents through the skin.","It selectively precipitates viral capsids upon mucosal contact."],2,"DMSO is a highly polar solvent that aids penetration of drugs through the skin."],
+["Idoxuridine is formulated in Dimethylsulphoxide (DMSO) for topical application to human skin or cat eyes. What is the pharmacological mechanism of idoxuridine against herpes viruses?",["It is a virustatic antiviral agent rather than a virucidal agent.","It is an irreversible virucidal agent that destroys viral envelopes on contact.","It is a systemic antibacterial prodrug activated by renal deacetylase.","It is a chelating agent that binds heavy metals in ocular tissues."],0,"Idoxuridine in DMSO is a topical antiviral that is virustatic, not virucidal."],
+["Ethyl ether (diethyl ether) is a volatile, highly flammable non-aqueous solvent. Why is it excluded from internal oral or parenteral pharmaceutical formulations?",["Because it causes immediate crystallization of all organic active ingredients.","Because it possesses inherent therapeutic activity as a general anesthetic.","Because it undergoes rapid hydrolysis to form toxic formaldehyde in human blood.","Because it is immiscible with ethanol and chloroform."],1,"Diethyl ether has its own activity as a general anesthetic (and is highly flammable), so it is excluded from internal products."],
+["In topical pharmaceutical formulation, Ethyl Ether is utilized as a cosolvent alongside alcohol in which product class?",["Ophthalmic eye drops","Intrathecal injections","Pediatric syrups","Collodions"],3,"Diethyl ether is used with alcohol as a cosolvent in collodions."],
+["Liquid paraffin (mineral oil) has a minor application in veterinary pharmacy as a solvent vehicle for carbon tetrachloride. What type of preparation is this?",["Antineoplastic IV infusion","Ocular antiviral drop","Anthelmintic preparation","Intramuscular depot hormone"],2,"Liquid paraffin is a solvent in veterinary anthelmintic preparations containing carbon tetrachloride."],
+["Why are sodium phosphate derivatives of hydrocortisone and prednisolone preferred over parent free steroids for acute intravenous emergency therapy?",["Because the sodium phosphate ester group imparts high aqueous solubility required for rapid high-dose IV administration.","Because free steroids are rapidly degraded by gastric hydrochloric acid.","Because the phosphate ester prevents the steroid from binding to plasma albumin.","Because sodium phosphate salts act as volatile local anesthetics."],0,"The water-soluble sodium phosphate esters allow high systemic blood levels after injection of a solution."],
+["A pharmaceutical scientist prepares an IV solution of Chloramphenicol Sodium Succinate. What happens to this compound following intravenous administration?",["It remains permanently in systemic circulation without metabolic change.","It is excreted unchanged in the bile within 5 minutes.","It precipitates as an insoluble microcrystalline deposit in cardiac tissue.","It is converted back in vivo to free active chloramphenicol, which is less water-soluble."],3,"Chloramphenicol sodium succinate is converted back in vivo to the less soluble active chloramphenicol."],
+["A formulation pharmacist needs to select a non-aqueous polyhydric alcohol cosolvent for an oral elixir versus a parenteral cardiac glycoside injection. Which pair correctly identifies the chemical classification and choice of solvent for these preparations?",["Glycerol (dihydric) for injection; Propylene glycol (trihydric) for oral elixir","Ethanol (trihydric) for injection; Isopropanol (dihydric) for oral elixir","Glycerol (trihydric) for oral elixir; Propylene glycol (dihydric) for parenteral digoxin injection","Ethylene glycol (dihydric) for oral elixir; Diethyl ether (trihydric) for injection"],2,"Glycerol is trihydric and used orally; propylene glycol is dihydric and used parenterally in digoxin injection."],
+["From an examiner's perspective, which route of administration imposes the most stringent restrictions on non-aqueous solvent toxicity, irritancy, and excipient compatibility?",["Topical cutaneous application","Parenteral administration","Oral administration","Otic administration"],1,"Parenteral products face the strictest limits on solvent choice because of direct systemic toxicity and tissue compatibility risks."]
+].map(x=>({q:x[0],o:x[1],a:x[2],e:x[3]}));
+
+const $=id=>document.getElementById(id), L="ABCD";
+let pool,idx,score,streak,locked,t0,timer,answers,secs;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function begin(list){pool=list;idx=0;score=0;streak=0;answers=[];t0=Date.now();clearInterval(timer);
+  timer=setInterval(()=>{secs=Math.floor((Date.now()-t0)/1000);$('time').textContent='⏱ '+fmt(secs)},500);
+  show('quiz');render()}
+function render(){
+  locked=false;const it=pool[idx];
+  $('cnt').textContent=(idx+1)+' / '+pool.length;$('qn').textContent='Question '+(idx+1);
+  $('prog').style.width=(idx/pool.length*100)+'%';$('score').textContent='✔ '+score;$('streak').textContent='🔥 Streak '+streak;
+  $('qt').textContent=it.q;$('exp').className='exp';$('next').disabled=true;
+  $('next').textContent=idx===pool.length-1?'Finish 🏁':'Next →';
+  $('opts').innerHTML='';
+  it.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="l">'+L[i]+'</span><span></span>';b.lastChild.textContent=t;b.onclick=()=>pick(i);$('opts').appendChild(b)});
+  const c=document.querySelector('#quiz .qcard');c.style.animation='none';c.offsetHeight;c.style.animation='in .5s cubic-bezier(.2,.8,.2,1)';
+}
+function pick(i){
+  if(locked)return;locked=true;const it=pool[idx];const bs=[...$('opts').children];
+  bs.forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add('ok');else if(j===i)b.classList.add('no');else b.classList.add('dim')});
+  const right=i===it.a;answers.push({it,pick:i,right});
+  if(right){score++;streak++}else streak=0;
+  $('score').textContent='✔ '+score;$('streak').textContent='🔥 Streak '+streak;
+  $('exp').innerHTML='<strong>'+(right?'✅ Correct! ':'❌ Correct answer: '+L[it.a]+'. ')+'</strong>'+it.e;
+  $('exp').classList.add('show');$('next').disabled=false;
+  $('prog').style.width=((idx+1)/pool.length*100)+'%';
+}
+function next(){if(!locked)return;if(idx<pool.length-1){idx++;render()}else finish()}
+function finish(){
+  clearInterval(timer);secs=Math.floor((Date.now()-t0)/1000);show('result');
+  const n=pool.length,p=Math.round(score/n*100);
+  $('rc').textContent='✔ '+score+' correct';$('rw').textContent='✖ '+(n-score)+' wrong';$('rt').textContent='⏱ '+fmt(secs);
+  $('frac').textContent=score+' / '+n;
+  let v,m;
+  if(p>=90){v='🏆 Outstanding!';m='You have mastered this lecture. Exam-ready!'}
+  else if(p>=75){v='🌟 Great job!';m='Strong command of the material — review the few misses.'}
+  else if(p>=60){v='👍 Good effort';m='Solid base. Revisit the explanations of the questions you missed.'}
+  else{v='📚 Keep studying';m='Review the lecture notes and try again — you will get there!'}
+  $('verdict').textContent=v;$('vmsg').textContent=m;
+  const arc=$('arc');arc.style.strokeDashoffset=565.5;requestAnimationFrame(()=>requestAnimationFrame(()=>arc.style.strokeDashoffset=565.5*(1-p/100)));
+  let c=0;const step=()=>{c=Math.min(p,c+Math.max(1,Math.round(p/40)));$('pct').textContent=c+'%';if(c<p)setTimeout(step,28)};step();
+  $('retryw').style.display=score===n?'none':'';
+  const rv=$('review');rv.innerHTML='';rv.style.display='none';$('tog').textContent='Show review';
+  answers.forEach((a,k)=>{const d=document.createElement('div');d.className='ri '+(a.right?'r':'w');
+    d.innerHTML='<b></b><small></small>';d.firstChild.textContent=(a.right?'✅ ':'❌ ')+'Q'+(k+1)+'. '+a.it.q;
+    d.lastChild.textContent=(a.right?'':'Your answer: '+L[a.pick]+'. ')+'Correct: '+L[a.it.a]+') '+a.it.o[a.it.a];rv.appendChild(d)});
+  if(p>=60)confetti(p>=90?260:140);
+}
+$('start').onclick=()=>begin(Q.slice());
+$('next').onclick=next;
+$('retry').onclick=()=>begin(Q.slice());
+$('retryw').onclick=()=>begin(answers.filter(a=>!a.right).map(a=>a.it));
+$('tog').onclick=()=>{const r=$('review');const o=r.style.display==='none';r.style.display=o?'grid':'none';$('tog').textContent=o?'Hide review':'Show review'};
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('active')){
+    const k=e.key.toUpperCase();if('ABCD'.includes(k)&&k.length===1)pick(L.indexOf(k));
+    if(e.key==='Enter')next();
+  }else if($('cover').classList.contains('active')&&e.key==='Enter')$('start').click();
+});
+/* confetti */
+function confetti(n){
+  const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#7c5cff','#22d3ee','#f472b6','#fbbf24','#22c55e'];
+  const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*7,h:10+Math.random()*8,vx:-2+Math.random()*4,vy:2+Math.random()*4,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[Math.random()*5|0]}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(++f<260)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+</script>
+</body>
+</html>

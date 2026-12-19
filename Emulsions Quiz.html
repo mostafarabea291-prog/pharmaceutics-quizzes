@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulsions Quiz</title>
+<style>
+:root{--ink:#061b1d;--deep:#0b2e31;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.13);--text:#f4efe4;--mute:#a7c0bc;--gold:#f0b94a;--gold2:#ffdf94;--ok:#4fd6a0;--bad:#ff7b72;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:radial-gradient(120% 90% at 80% 0%,#14494b 0%,var(--deep) 40%,var(--ink) 100%) fixed;background-color:var(--ink);min-height:100vh;line-height:1.55;overflow-x:hidden}
+.drops{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6d8 0%,var(--gold2) 8%,var(--gold) 38%,#9a6512 100%);box-shadow:0 0 40px rgba(240,185,74,.25);animation:float ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(18px,-34px) scale(1.05)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 16px 56px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.screen{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+[hidden]{display:none!important}
+.cover{text-align:center;padding:40px 0}
+.kicker{color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(3.2rem,15vw,7rem);font-weight:600;line-height:1.05;margin:14px 0 8px;background:linear-gradient(175deg,#fff 25%,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin-bottom:40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:13px 28px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.11)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.gold,.btn.gold:hover:not(:disabled){background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1b00;border:0;box-shadow:0 10px 34px rgba(240,185,74,.3)}
+.btn.big{font-size:1.1rem;padding:17px 52px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mute);margin-bottom:12px;gap:12px}
+.top b{color:var(--gold2)}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;margin-bottom:20px}
+.dot{aspect-ratio:1;max-height:22px;justify-self:center;width:100%;max-width:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);transition:.25s}
+.dot.ok{background:var(--ok);border-color:var(--ok)}
+.dot.bad{background:var(--bad);border-color:var(--bad)}
+.dot.cur{box-shadow:0 0 0 3px var(--gold);transform:scale(1.1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,36px);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,4.4vw,1.6rem);line-height:1.4;margin-bottom:22px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:rgba(0,0,0,.18);border-radius:16px;padding:14px 16px;margin-bottom:11px;transition:border-color .2s,transform .2s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.key{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-weight:700;color:var(--gold2)}
+.opt.ok{border-color:var(--ok);background:rgba(79,214,160,.15)}
+.opt.ok .key{background:var(--ok);color:#043322;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:rgba(255,123,114,.14);animation:shake .35s}
+.opt.bad .key{background:var(--bad);color:#3b0602;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.why{margin-top:18px;border-left:3px solid var(--gold);padding:4px 0 4px 16px;color:var(--mute);animation:in .3s ease both}
+.why strong{display:block;color:var(--text)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:12px}
+.center{text-align:center}
+.ring{--p:0;width:190px;height:190px;border-radius:50%;margin:22px auto;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.ring>div{width:160px;height:160px;border-radius:50%;background:var(--deep);display:grid;place-content:center}
+.ring b{font-family:var(--serif);font-size:2.8rem;line-height:1.1}
+.ring span{color:var(--mute);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.rev{margin-top:26px}
+.rev h3{font-family:var(--serif);margin-bottom:12px}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:rgba(0,0,0,.18)}
+.item p{margin-top:6px;color:var(--mute);font-size:.94rem}
+.item .y{color:var(--bad)}.item .r{color:var(--ok)}
+@media (max-width:480px){.dots{grid-template-columns:repeat(10,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="drops" id="drops" aria-hidden="true"></div>
+<main>
+  <section class="screen cover" id="cover">
+    <p class="kicker">Pharmaceutics 1 · Lecture 12</p>
+    <h1>Emulsions</h1>
+    <p class="sub">30 multiple-choice questions</p>
+    <button class="btn gold big" id="start">Start Quiz</button>
+  </section>
+
+  <section class="screen" id="quiz" hidden>
+    <div class="top"><span id="count"></span><span>Score <b id="score">0</b></span></div>
+    <div class="dots" id="dots"></div>
+    <div class="card" id="card">
+      <h2 id="q"></h2>
+      <div id="opts"></div>
+      <div id="why" aria-live="polite"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev">← Back</button>
+      <button class="btn gold" id="next">Next →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="result" hidden></section>
+</main>
+
+<script>
+// [question, options, correct index, explanation]
+const Q=[
+["Which statement best describes the consistency of a W/O emulsion?",["Easily washed from the skin and low apparent viscosity","Greasy texture and often higher apparent viscosity","Always less viscous than the continuous phase","Non-greasy texture and easily washable"],1,"Oil is the continuous phase, so a W/O emulsion feels greasy and is often more viscous."],
+["Which type of emulsion is more easily washed from the skin surface?",["W/O","O/W","Both equally","Neither"],1,"In O/W emulsions water is the continuous phase, so they rinse off easily."],
+["An important desirable property of an emulsion is that it should:",["Remain rigid during shaking","Flow freely during shaking, pouring or injection","Have maximum viscosity","Prevent all movement of droplets"],1,"The product must be usable: it should flow when shaken, poured or injected."],
+["Increasing the volume concentration of the dispersed phase generally causes:",["Decreased apparent viscosity","Increased apparent viscosity","No change in viscosity","Immediate coalescence"],1,"More dispersed droplets raise the apparent viscosity."],
+["The dispersed phase concentration should not increase above approximately:",["30%","40%","60%","80%"],2,"About 60% is the practical upper limit."],
+["Increasing the dispersed phase concentration above about 60% may result in:",["Creaming only","Phase inversion","Reduction in globule size","Reduction in continuous-phase viscosity"],1,"Above about 60%, the emulsion may invert (O/W ⇄ W/O)."],
+["The apparent viscosity of an emulsion can be increased by reducing the:",["Density of the continuous phase","Mean globule diameter","Concentration of the dispersed phase","Viscosity of the continuous phase"],1,"Smaller globules give a higher apparent viscosity."],
+["Reduction in mean globule diameter is achieved by:",["Creaming","Homogenization","Dilution","Sedimentation"],1,"Homogenization breaks globules into smaller ones."],
+["Syrup and glycerol are used in oral emulsions mainly to:",["Decrease continuous-phase viscosity","Increase continuous-phase viscosity","Cause phase inversion","Prevent all creaming"],1,"They thicken the aqueous continuous phase."],
+["The main disadvantage of using syrup and glycerol in oral emulsions is:",["Decreasing the viscosity of the continuous phase","Increasing the density difference between the two phases","Reducing the HLB value","Causing immediate coalescence"],1,"They make the aqueous phase denser, which can accelerate creaming."],
+["Hydrophilic colloids form which type of film at the oil/water interface?",["Monomolecular film","Multi-molecular film","No interfacial film","Crystalline film"],1,"Hydrophilic colloids form multi-molecular films around droplets."],
+["Hydrophilic colloids increase the viscosity of the continuous phase of:",["W/O emulsions","O/W emulsions","Both necessarily to the same extent","Neither type"],1,"They dissolve or swell in water, the continuous phase of O/W emulsions."],
+["Increasing the concentration of hydrophilic colloid emulsifying agents generally:",["Decreases product viscosity","Increases product viscosity","Causes immediate phase inversion","Decreases interfacial film formation"],1,"More colloid means a more viscous product."],
+["The most popular category of surface-active agents used in pharmaceutical emulsions is:",["Anionic surfactants","Cationic surfactants","Nonionic surfactants","Amphoteric surfactants"],2,"Nonionic surfactants are the most widely used category."],
+["Nonionic surfactants are more stable than ionic surfactants in the presence of:",["Electrolytes and changes in pH","Only high temperatures","Only oil","Only water"],0,"They carry no charge, so electrolytes and pH affect them much less."],
+["Nonionic surfactants may be used to formulate:",["O/W emulsions only","W/O emulsions only","Both O/W and W/O emulsions","Neither O/W nor W/O emulsions"],2,"The choice of HLB allows either type."],
+["A common approach to obtaining a stable interfacial film is to use:",["Two water-soluble surfactants","Two oil-soluble surfactants","One water-soluble and one oil-soluble nonionic surfactant","Only ionic surfactants"],2,"A water-soluble and oil-soluble pair packs well at the interface."],
+["In certain circumstances, a single nonionic surfactant may be used if it has:",["A very low HLB value","An intermediate HLB value","Zero HLB value","The maximum possible HLB value"],1,"An intermediate HLB gives the needed balance in one molecule."],
+["Surfactants are described as amphiphilic because they contain:",["Only polar groups","Only nonpolar groups","Both polar and nonpolar groups","Only ionic groups"],2,"Amphiphilic molecules have both a water-loving and an oil-loving part."],
+["The HLB system provides an empirical scale of hydrophilicity ranging from:",["0–10","0–15","0–20","1–100"],2,"The HLB scale runs from 0 to 20."],
+["A surfactant with a low HLB value is generally:",["Hydrophilic and water-soluble","Hydrophobic and oil-soluble","Always a detergent","Always a solubilizing agent"],1,"Low HLB means mostly lipophilic."],
+["Which HLB range is generally associated with W/O emulsifying agents?",["3–6","7–9","8–16","15–18"],0,"W/O emulsifiers: HLB 3–6."],
+["Which HLB range is generally associated with O/W emulsifying agents?",["2–3","3–6","8–18","15–20"],2,"Exam alert: the lecture text (page 12) says 8–18, but the figure (page 9) says 8–16."],
+["According to the HLB classification figure, solubilizing agents generally have an HLB range of:",["2–3","3–6","13–15","15–18"],3,"Solubilizing agents: HLB 15–18."],
+["According to the HLB classification figure, detergents generally have an HLB range of:",["2–3","7–9","13–15","15–18"],2,"Detergents: HLB 13–15."],
+["According to the HLB classification figure, wetting and spreading agents have an HLB range of:",["2–3","3–6","7–9","15–18"],2,"Wetting and spreading agents: HLB 7–9."],
+["According to the HLB classification figure, antifoaming agents have an HLB range of:",["2–3","3–6","8–16","13–15"],0,"Antifoaming agents: HLB 2–3."],
+["Griffin's mathematical method for calculating HLB is:",["HLB = 20 × (M/Mh)","HLB = 20 × (Mh/M)","HLB = Mh × M","HLB = M − Mh"],1,"Mh is the mass of the hydrophilic part and M is the mass of the whole molecule."],
+["For mono-oleic acid ester (9EO), Mh = 396 and M = 671. Its HLB value is approximately:",["8.6","10.0","11.8","16.7"],2,"HLB = 20 × (396 / 671) ≈ 11.8."],
+["After emulsion formation, surfactants prevent coalescence of newly formed droplets by:",["Increasing density differences","Providing strong interfacial repulsion","Increasing globule size","Reducing the continuous-phase viscosity"],1,"Interfacial repulsion keeps droplets from merging."]
+];
+
+const $=id=>document.getElementById(id), L="ABCD";
+let ans=Array(Q.length).fill(null), order=Q.map((_,i)=>i), pos=0;
+
+for(let i=0;i<14;i++){
+  const d=document.createElement("div"), s=10+(i*37)%70;
+  d.className="drop";
+  d.style.cssText=`width:${s}px;height:${s}px;left:${i<7?(i*11)%14:84+(i*7)%15}%;top:${(i*29)%96}%;opacity:${.18+(i%4)*.09};animation-duration:${6+i%5}s`;
+  $("drops").appendChild(d);
+}
+
+function show(id){["cover","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+const score=()=>ans.filter((a,i)=>a===Q[i][2]).length;
+
+function render(){
+  const i=order[pos],[q,o,c,why]=Q[i],a=ans[i];
+  $("count").textContent=`Question ${i+1} of ${Q.length}`;
+  $("score").textContent=score();
+  $("q").textContent=q;
+  $("opts").innerHTML="";
+  o.forEach((t,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(a!==null&&k===c?" ok":a===k?" bad":"");
+    b.disabled=a!==null;
+    b.innerHTML=`<span class="key">${L[k]}</span><span></span>`;
+    b.lastChild.textContent=t;
+    b.onclick=()=>pick(k);
+    $("opts").appendChild(b);
+  });
+  $("why").innerHTML=a===null?"":`<div class="why"><strong>${a===c?"✓ Correct":"✗ Not quite. The answer is "+L[c]}</strong>${why}</div>`;
+  $("dots").innerHTML="";
+  order.forEach((n,p)=>{
+    const d=document.createElement("button");
+    d.className="dot"+(ans[n]===null?"":ans[n]===Q[n][2]?" ok":" bad")+(p===pos?" cur":"");
+    d.setAttribute("aria-label","Go to question "+(n+1));
+    d.onclick=()=>{pos=p;render()};
+    $("dots").appendChild(d);
+  });
+  $("prev").disabled=pos===0;
+  $("next").textContent=order.every(n=>ans[n]!==null)&&pos===order.length-1?"See Results":pos===order.length-1?"Unanswered →":"Next →";
+}
+function pick(k){const i=order[pos];if(ans[i]===null){ans[i]=k;render()}}
+function next(){
+  if(pos<order.length-1){pos++;render();return}
+  const gap=order.findIndex(n=>ans[n]===null);
+  if(gap<0)results();else{pos=gap;render()}
+}
+
+function results(){
+  const s=score(), p=Math.round(s/Q.length*100);
+  const wrong=Q.map((_,i)=>i).filter(i=>ans[i]!==Q[i][2]);
+  const msg=p>=90?"Outstanding! You're exam ready.":p>=75?"Great work! Polish the misses.":p>=50?"Good start. Review and retry.":"Keep going. Every retry helps.";
+  $("result").innerHTML=`<div class="card center"><p class="kicker">Your result</p>
+  <div class="ring" style="--p:${p}"><div><b>${s}/${Q.length}</b><span>${p}%</span></div></div>
+  <h2>${msg}</h2>
+  <div class="actions">${wrong.length?`<button class="btn gold" id="retry">Retry ${wrong.length} missed</button>`:""}<button class="btn" id="again">Restart quiz</button></div></div>
+  ${wrong.length?`<div class="rev"><h3>Review your mistakes</h3>${wrong.map(i=>`<div class="item"><strong>${i+1}. ${Q[i][0]}</strong><p class="y">Your answer: ${Q[i][1][ans[i]]}</p><p class="r">Correct: ${Q[i][1][Q[i][2]]}</p><p>${Q[i][3]}</p></div>`).join("")}</div>`:""}`;
+  show("result");
+  $("again").onclick=()=>start(Q.map((_,i)=>i),true);
+  if(wrong.length)$("retry").onclick=()=>start(wrong,false);
+}
+function start(list,reset){
+  if(reset)ans.fill(null);else list.forEach(i=>ans[i]=null);
+  order=list;pos=0;show("quiz");render();
+}
+$("start").onclick=()=>start(Q.map((_,i)=>i),true);
+$("next").onclick=next;
+$("prev").onclick=()=>{if(pos>0){pos--;render()}};
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k="abcd".indexOf(e.key.toLowerCase()), n="1234".indexOf(e.key);
+  if(k>=0&&e.key.length===1)pick(k);
+  else if(n>=0&&e.key.length===1)pick(n);
+  else if(e.key==="ArrowRight")next();
+  else if(e.key==="ArrowLeft")$("prev").click();
+});
+</script>
+</body>
+</html>

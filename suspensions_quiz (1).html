@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suspensions Mastery Quiz · Pharmaceutics 1, Lecture 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1f26;--bg2:#12303a;--card:#f6f3ec;--ink:#14262c;--mut:#5d6f74;--acc:#f2b6a0;--ok:#2f9e78;--bad:#d4574a;--line:#d9d3c5;--sed:#e8c9a8}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,var(--bg2),var(--bg));color:var(--ink);min-height:100vh;padding:24px 16px}
+.wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start}
+h1,h2,.q{font-family:Fraunces,Georgia,serif}
+.side{position:sticky;top:24px;text-align:center;color:#cfe0e0}
+.side small{display:block;margin-top:10px;font-size:13px;opacity:.8}
+.card{background:var(--card);border-radius:22px;padding:34px;box-shadow:0 30px 60px -30px #000a}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin-bottom:14px}
+.hero p{color:var(--mut);line-height:1.6;max-width:56ch;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px 24px;font-weight:600;transition:transform .15s,background .2s}
+.btn:hover{background:#0b3b46;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.q{font-size:clamp(20px,2.6vw,26px);line-height:1.3;font-weight:500;margin-bottom:22px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.45;transition:border-color .15s,background .15s,transform .15s}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--ink);transform:translateX(3px)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e3f4ec;border-color:var(--ok)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{background:#fbe6e3;border-color:var(--bad);animation:sh .35s}.opt.no b{background:var(--bad);color:#fff}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.why{margin:16px 0 20px;padding:16px 18px;border-left:4px solid var(--acc);background:#fff;border-radius:0 12px 12px 0;line-height:1.55;font-size:15px;animation:up .3s}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+.hidden{display:none}
+.score{font-family:Fraunces,serif;font-size:72px;line-height:1}
+.rev{margin-top:20px;max-height:340px;overflow:auto;border-top:1px solid var(--line)}
+.rev div{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.rev em{color:var(--ok);font-style:normal;font-weight:600}
+.streak{color:var(--bad);font-weight:600}
+@media(max-width:720px){.wrap{grid-template-columns:1fr}.side{position:static;display:flex;align-items:center;gap:14px;justify-content:center}.side svg{height:110px;width:auto}.card{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<div class="wrap">
+<aside class="side" aria-hidden="true">
+<svg viewBox="0 0 100 240" width="130">
+<defs><clipPath id="c"><path d="M22 14h56v186a28 28 0 0 1-56 0z"/></clipPath></defs>
+<g clip-path="url(#c)"><rect x="0" y="0" width="100" height="240" fill="#e9efe9" opacity=".18"/>
+<rect id="sed" x="0" y="228" width="100" height="0" fill="#e8c9a8" style="transition:all .8s cubic-bezier(.3,1.4,.5,1)"/>
+<circle cx="40" cy="60" r="3" fill="#e8c9a8" opacity=".6"><animate attributeName="cy" values="40;190;40" dur="9s" repeatCount="indefinite"/></circle>
+<circle cx="58" cy="90" r="2.5" fill="#e8c9a8" opacity=".6"><animate attributeName="cy" values="60;200;60" dur="12s" repeatCount="indefinite"/></circle>
+<circle cx="48" cy="130" r="2" fill="#e8c9a8" opacity=".6"><animate attributeName="cy" values="80;190;80" dur="7s" repeatCount="indefinite"/></circle></g>
+<path d="M22 14h56v186a28 28 0 0 1-56 0z" fill="none" stroke="#cfe0e0" stroke-width="3"/><rect x="16" y="6" width="68" height="10" rx="4" fill="#cfe0e0"/></svg>
+<small id="vl">Sediment = your correct answers</small></aside>
+<main class="card" id="app"></main></div>
+<script>
+const Q=[
+["Which parameter is the ratio of the ultimate sediment volume of a flocculated suspension (F) to that of a deflocculated suspension (F∞)?",["Sedimentation coefficient (σ)","Degree of flocculation (β)","Zeta potential ratio (ζ)","Stokes’ velocity constant (K)"],1,"β = F / F∞. It compares the flocculated sediment volume with the deflocculated one, which is why it is more informative than F alone."],
+["In a deflocculated suspension, how do the solid particles exist in the liquid?",["Loose, open-network aggregates held by weak forces","Separate, independent entities settling individually","Dense, permanently cross-linked polymeric complexes","Large, rapidly coacervating colloidal droplets"],1,"Deflocculated particles are separate entities and settle individually (Stokes’ law)."],
+["Which characteristic is typical of a flocculated suspension?",["Settles very slowly and forms a hard, non-redispersible cake","Supernatant stays cloudy for a long time","Loose aggregates settle rapidly but redisperse easily on agitation","Closely packed sediment with minimal inter-particle volume"],2,"Flocs settle fast, form a loose scaffold-like sediment and are easily resuspended."],
+["Why does a high-density insoluble powder often float on an aqueous medium?",["Strong electrostatic repulsion from hydration layers","An adsorbed layer of air surrounds the dry particles","Immediate solubilization and surface precipitation","High interfacial tension causing micellar encapsulation"],1,"The adsorbed air layer lowers effective density and prevents wetting."],
+["Which quantitative property directly determines the wettability of an insoluble powder?",["Zeta potential","Contact angle","Sedimentation volume","Yield value"],1,"Wettability is measured by the contact angle (θ): large = poorly wetted, small = readily wetted."],
+["Which group are hydrophobic powders with a large contact angle?",["Zinc oxide, talc, magnesium carbonate","Methylcellulose, acacia, tragacanth","Sulfur, charcoal, magnesium stearate","Bismuth subnitrate, Na-CMC, calamine"],2,"Sulfur, charcoal and magnesium stearate resist wetting. Zinc oxide, talc and magnesium carbonate are the hydrophilic group."],
+["How do surfactants act as wetting agents?",["Increase viscosity to trap floating powder","Lower interfacial tension, reduce contact angle and displace air","Raise positive zeta potential to prevent aggregation","Form a rigid plastic matrix that forces dissolution"],1,"Lower interfacial tension → smaller contact angle → air displaced → wetting."],
+["What is glycerin’s primary role as a levigating agent for hydrophobic powders?",["Primary electrolyte inducing controlled flocculation","Flows into inter-particle voids, displaces air and coats particles so water can penetrate","Raises surface charge density to deflocculate flocs","Chemically alters the drug to make it water-soluble"],1,"Levigation with glycerin displaces air and separates particles, letting the vehicle penetrate."],
+["Alcohol, glycerin and propylene glycol aid dispersion of colloidal gums by:",["Precipitating gum molecules into crystals","Allowing water to penetrate polymer interstices and prevent clumping","Neutralizing the suspending agent’s double layer","Lowering vehicle density below the disperse phase"],1,"They disperse gum particles so water can enter the interstices instead of forming lumps."],
+["If a suspension is deflocculated despite particle-size control and wetting agents, what two strategies maintain physical stability?",["Heating to 80 °C or sonication","Controlled flocculation OR structured vehicles","Strong mineral acids OR raising drug solubility","Removing thickeners OR using organic solvents only"],1,"The two principal approaches are controlled flocculation and structured (suspending) vehicles."],
+["How do added electrolytes act as flocculating agents?",["Thicken the double layer and raise zeta potential","Reduce the electrical barrier by lowering zeta potential and forming inter-particle bridges","Dissolve small particles so large flocs grow","Act as non-Newtonian polymers with a high yield value"],1,"Lower zeta potential means less repulsion, so particles link into flocs."],
+["According to Schulze–Hardy, how does ion valence affect flocculating power?",["Monovalent (Na⁺) beats divalent (Ca²⁺)","Divalent (Ca²⁺) is stronger than monovalent (Na⁺, K⁺)","Trivalent (Al³⁺) is preferred orally for safety","Valence has no effect on zeta potential"],1,"Power rises with valence (Ca²⁺ > Na⁺/K⁺). Trivalent ions are avoided because of toxicity."],
+["Bismuth subnitrate dispersed in pure water has which electrical state?",["Large positive zeta potential, strong repulsion, deflocculated","Net zero charge, immediate caking","Negative charge, forming a flocculated scaffold","Complete degradation by phosphate leaching"],0,"Its large positive zeta potential gives strong repulsion and a deflocculated system."],
+["What happens as monobasic potassium phosphate (KH₂PO₄) is added to deflocculated bismuth subnitrate?",["K⁺ adsorption raises zeta potential","Adsorbed phosphate anions lower the positive zeta potential toward maximum flocculation","Phosphate coats the vessel walls","Bismuth subnitrate dissolves to a clear liquid"],1,"Negatively charged phosphate adsorbs onto the positive particles, reducing zeta potential."],
+["Maximum flocculation in the bismuth subnitrate titration coincides with:",["Minimum sedimentation volume (F = 0)","Highest positive zeta potential","Maximum sedimentation volume (F)","Complete disappearance of sediment"],2,"Peak flocculation corresponds to the peak of the sedimentation-volume curve."],
+["What flow behavior do aqueous polymer vehicles (methylcellulose, Na-CMC) show?",["Dilatant (shear-thickening)","Newtonian (constant viscosity)","Pseudoplastic (shear-thinning)","Perfectly elastic Bingham solid"],2,"Viscosity falls as shearing stress rises: pseudoplastic flow."],
+["A suspension with a high concentration of flocculated solids typically shows:",["Newtonian flow, zero yield value","Plastic flow with a distinct yield value","Dilatant flow","Purely thixotropic flow with infinite viscosity"],1,"Plastic flow: a yield value must be exceeded before flow begins."],
+["Thixotropy is defined as the:",["Rapid viscosity rise under high shear","Irreversible breakdown of hydrocolloids on agitation","Slow recovery on standing of a consistency lost through shearing","Spontaneous precipitation at elevated temperature"],2,"Consistency lost by shearing is slowly regained at rest."],
+["Which systems can display thixotropy?",["Newtonian liquids only","Both plastic and pseudoplastic systems","Dilatant suspensions exclusively","Ideal gas-liquid dispersions"],1,"Thixotropy applies to plastic and pseudoplastic flow."],
+["Which combination lists common thickeners that raise vehicle viscosity and retard settling?",["Sulfur, charcoal, magnesium stearate","Bismuth subnitrate, calcium phosphate, NaCl","Celluloses, alginates, polyethylene glycol","Paracetamol, chloramphenicol, ibuprofen"],2,"Celluloses, alginates and PEG increase viscosity."],
+["What drives crystal growth (Ostwald ripening) in stored suspensions?",["Large particles have higher surface energy and dissolve faster","Small particles are more soluble, so large crystals grow at their expense","High viscosity strips crystals of their hydrate layer","Flocculated networks mechanically fuse particles"],1,"Smaller particles are more soluble; solute migrates onto larger crystals."],
+["Which formulation features best retard crystal growth?",["High drug solubility and wide size distribution","Low drug solubility and narrow size distribution","High surfactant concentration and elevated temperature","High negative zeta potential with Newtonian flow"],1,"Low solubility plus a narrow size range limit the ripening driving force."],
+["Why does oral paracetamol suspension offer an advantage over tablets or capsules?",["Bypasses first-pass metabolism","Faster dissolution and increased bioavailability","Prevents absorption until the colon","Converts the drug to a non-absorbable prodrug"],1,"The drug is already dispersed, so dissolution and bioavailability improve."],
+["Why use chloramphenicol palmitate rather than the free base in oral suspension?",["Raise solubility 100-fold","Mask the intense bitter taste through insolubility","Allow IV use of the oral liquid","Remove the need for suspending agents"],1,"The insoluble ester masks chloramphenicol’s bitterness."],
+["Why is procaine penicillin G formulated as an insoluble suspension?",["It is extremely volatile in solution","Suspension improves chemical stability against hydrolysis","Solutions cannot be filter-sterilized","It changes the mechanism of action to antifungal"],1,"The insoluble form protects penicillin from hydrolysis."],
+["IM or SC parenteral suspensions are frequently used to achieve:",["Instant peak plasma levels","Controlled or sustained release (depot therapy)","Mechanical destruction of tumors","Avoidance of viscosity effects"],1,"Depot therapy: slow release from the injection site."],
+["Oral liquid suspensions suit paediatric and geriatric patients mainly because:",["They absorb only via buccal mucosa","Dosing is convenient and tablet-swallowing difficulty is avoided","They contain no excipients","They need no shaking or measuring"],1,"Easier swallowing and flexible dosing improve compliance."],
+["Why is the supernatant of a flocculated suspension clear?",["All fines dissolve in the vehicle","Fine particles are swept down and trapped in the rapidly settling flocs","Spontaneous phase separation","Flocs float to the top"],1,"Fast-settling flocs carry the fines down with them."],
+["Why does a deflocculated suspension form a hard cake?",["Particles settle as open networks entrapping liquid","Slowly settling small particles fill sediment voids, displace liquid and make tight contacts","Thickeners cross-link with electrolytes at the base","Surfactants form insoluble wax layers"],1,"Tight packing leaves particles in close contact, so the cake resists redispersion."],
+["What happens with excess KH₂PO₄ beyond maximum flocculation?",["F stays permanently at maximum","Zeta potential turns negative: charge reversal and re-deflocculation","Immediate gelation","Thermal decomposition of bismuth subnitrate"],1,"Excess phosphate over-adsorbs, reversing the charge and restoring repulsion."],
+["Which hydrophilic powder wets readily in water without heavy surfactant?",["Magnesium stearate","Charcoal","Zinc oxide","Elemental sulfur"],2,"Zinc oxide (like talc and magnesium carbonate) is hydrophilic with a small contact angle."],
+["What happens to a pseudoplastic vehicle under increasing shear (vigorous shaking)?",["Viscosity increases continuously","Viscosity decreases, easing pouring","It turns permanently into a cake","Contact angle rises to 180°"],1,"Shear-thinning: viscosity falls as shear rises."],
+["How does density matching (ρs ≈ ρo) help prevent caking?",["Reduces terminal settling velocity toward zero (Stokes)","Eliminates particle surface charge","Raises solubility of large crystals","Forces dilatant flow"],0,"As (ρs − ρo) → 0, settling velocity v → 0."],
+["Which statement about sediment structure is CORRECT?",["Deflocculated = scaffold-like; flocculated = compact","Deflocculated = compact; flocculated = scaffold-like and loose","Deflocculated F > 1; flocculated F = 0","Deflocculated = easily redispersed; flocculated = not redispersible"],1,"Deflocculated sediment is compact (cake); flocculated sediment is loose and scaffold-like."],
+["The main storage hazard of a deflocculated suspension is:",["An irreversible, hard, non-redispersible cake","Microbial conversion of drug to gas","Spontaneous evaporation of the vehicle","Loss of activity from light"],0,"Hard caking cannot be redispersed by shaking."],
+["Which is a natural polymer hydrocolloid used for structured vehicles?",["Polyethylene glycol 4000","Tragacanth","Barium sulfate","Propylene glycol"],1,"Tragacanth (and acacia) are natural hydrocolloids."],
+["A sedimentation volume of F = 1.0 means:",["No visible settling: sediment volume equals total suspension volume","Sediment compacted to zero volume","Completely deflocculated with clear supernatant","Degree of flocculation is zero"],0,"F = Vu / V0 = 1, so there is no apparent sediment boundary."],
+["Which step addresses entrapped air on hydrophobic drug surfaces in manufacturing?",["High concentrations of calcium chloride","Levigating the powder with glycerin or a glycol before adding vehicle","Autoclaving the dry powder at 121 °C for 30 min","Storing in unsealed glass containers"],1,"Levigation displaces air before the vehicle is added."],
+["Zithromax (azithromycin) is supplied as a:",["Ready-to-use solution needing no shaking","Dry powder for oral suspension, reconstituted with water","Ophthalmic emulsion for glaucoma","High-viscosity rectal gel"],1,"Reconstitute the dry powder before dispensing."],
+["Betoptic S (betaxolol HCl 0.25%) is a suspension for:",["IM injection for antibiotic depot therapy","Ophthalmic use in glaucoma","Topical lotion for sunburn","Oral antidiarrheal coating"],1,"Ophthalmic suspension for glaucoma."]
+];
+const L="ABCD",$=s=>document.querySelector(s),app=$("#app");
+let order,i,score,streak,best,miss,locked;
+function start(shuf){order=Q.map((_,k)=>k);if(shuf)order.sort(()=>Math.random()-.5);i=0;score=0;streak=0;best=0;miss=[];sed();show()}
+function sed(){const h=score/order.length*150;const e=$("#sed");e.setAttribute("y",228-h);e.setAttribute("height",h);$("#vl").textContent=score+" of "+order.length+" settled"}
+function home(){app.innerHTML=`<div class="hero"><h1>Suspensions Mastery Quiz</h1><p>Pharmaceutics 1, Lecture 10. Forty single-best-answer questions on flocculation, wetting, zeta potential, rheology, stability and marketed products. Each correct answer adds sediment to the vial.</p><div class="chips"><span>40 questions</span><span>Instant explanations</span><span>Keys 1–4 or A–D</span></div><div class="row"><button class="btn" onclick="start(false)">Start in lecture order</button><button class="btn ghost" onclick="start(true)">Shuffle questions</button></div></div>`}
+function show(){locked=false;const k=order[i],q=Q[k];
+app.innerHTML=`<div class="top"><span>Question ${i+1} of ${order.length}</span><span>${streak>1?`<span class="streak">${streak} in a row</span> · `:""}Score ${score}</span></div><div class="bar"><i style="width:${i/order.length*100}%"></i></div><h2 class="q">${q[0]}</h2><div id="o">${q[1].map((t,j)=>`<button class="opt" data-j="${j}"><b>${L[j]}</b><span>${t}</span></button>`).join("")}</div><div id="f"></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j))}
+function pick(j){if(locked)return;locked=true;const k=order[i],q=Q[k],ok=j===q[2];
+document.querySelectorAll(".opt").forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("ok");else if(n===j)b.classList.add("no")});
+if(ok){score++;streak++;best=Math.max(best,streak);sed()}else{streak=0;miss.push(k)}
+$("#f").innerHTML=`<div class="why"><strong>${ok?"Correct.":"Not quite. The answer is "+L[q[2]]+"."}</strong> ${q[3]}</div><button class="btn" id="nx" autofocus>${i<order.length-1?"Next question":"See results"}</button>`;
+$("#nx").onclick=next;$("#nx").focus()}
+function next(){i++;i<order.length?show():end()}
+function end(){const p=Math.round(score/order.length*100),m=p>=90?"Outstanding. You’re exam-ready on this lecture.":p>=75?"Strong result. Review the missed items below and you’re there.":p>=50?"A solid base. Focus on the explanations of the questions you missed.":"Reread the lecture’s flocculation and wetting sections, then try again.";
+app.innerHTML=`<div class="hero"><div class="score">${score}/${order.length}</div><h2 style="margin:8px 0">${p}% · best streak ${best}</h2><p>${m}</p><div class="row"><button class="btn" onclick="start(true)">Retake (shuffled)</button>${miss.length?`<button class="btn ghost" onclick="retry()">Retry ${miss.length} missed</button>`:""}<button class="btn ghost" onclick="home()">Home</button></div></div>${miss.length?`<div class="rev">${miss.map(k=>`<div><strong>${Q[k][0]}</strong><br><em>${L[Q[k][2]]}. ${Q[k][1][Q[k][2]]}</em><br>${Q[k][3]}</div>`).join("")}</div>`:""}`}
+function retry(){const m=miss.slice();order=m;i=0;score=0;streak=0;best=0;miss=[];$("#sed").setAttribute("height",0);$("#vl").textContent="Retry round";show()}
+addEventListener("keydown",e=>{const k=e.key.toUpperCase(),j="1234".indexOf(k)>=0?+k-1:"ABCD".indexOf(k);if(j>=0&&j<4&&$("#o")&&!locked)pick(j);else if(e.key==="Enter"&&locked&&$("#nx"))next()});
+home();
+</script></body></html>

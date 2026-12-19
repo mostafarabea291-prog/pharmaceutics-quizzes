@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dosage Form · Quiz on Lecture 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081229;--bg2:#0f1e45;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--tx:#eef3ff;--mut:#9fb0d6;--teal:#2fe0c8;--amb:#ffc15e;--ok:#35d49a;--bad:#ff6b7d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tx);background:radial-gradient(1200px 700px at 80% -10%,#1b3a8a55,transparent),radial-gradient(900px 600px at 0% 110%,#0e6e7a44,transparent),var(--bg);overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.screen{position:relative;z-index:1;min-height:100%;display:none;align-items:center;justify-content:center;padding:28px 18px}
+.screen.on{display:flex}
+.wrap{width:100%;max-width:760px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif}
+/* cover */
+.cover{text-align:center}
+.badge{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:99px;color:var(--teal);font-weight:500;letter-spacing:.04em;background:var(--card);backdrop-filter:blur(8px)}
+.cover h1{font-size:clamp(3.2rem,12vw,6.6rem);line-height:.95;margin:26px 0 12px;font-weight:700;letter-spacing:-.02em;background:linear-gradient(120deg,#fff 20%,var(--teal) 60%,var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h2{font-size:clamp(1.4rem,4.6vw,2.2rem);font-weight:500;color:var(--tx)}
+.cover p{color:var(--mut);margin:16px auto 0;max-width:46ch;line-height:1.6}
+.facts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.facts div{padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px);font-size:.95rem}
+.facts b{display:block;font-size:1.5rem;color:var(--amb);font-family:Fraunces,serif}
+.btn{font:600 1.05rem Outfit,sans-serif;border:0;cursor:pointer;padding:16px 38px;border-radius:99px;color:#04221e;background:linear-gradient(120deg,var(--teal),#8af3e3);box-shadow:0 10px 34px #2fe0c855;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px #2fe0c877}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+/* quiz */
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:.95rem;margin-bottom:10px}
+.bar{height:8px;border-radius:9px;background:var(--card);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amb));border-radius:9px;transition:width .4s}
+.qc{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 30px 80px #0006}
+.qn{color:var(--amb);font-weight:600;margin-bottom:10px}
+.qt{font-family:Fraunces,serif;font-size:clamp(1.2rem,3.6vw,1.65rem);line-height:1.35;font-weight:500;margin-bottom:22px}
+.opts{display:grid;gap:11px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:400 1rem/1.4 Outfit,sans-serif;color:var(--tx);background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:.18s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:rgba(47,224,200,.1);transform:translateX(4px)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:600;background:rgba(255,255,255,.09)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(53,212,154,.15)}
+.opt.right .k{background:var(--ok);color:#03281c}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,125,.14)}
+.opt.wrong .k{background:var(--bad);color:#2e0710}
+.opt.dim{opacity:.5}
+.why{display:none;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,193,94,.1);border-left:4px solid var(--amb);line-height:1.5;color:#ffe7bd}
+.why.on{display:block;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.nav{display:flex;justify-content:flex-end;margin-top:20px;min-height:54px}
+/* result */
+.res{text-align:center}
+.ring{--p:0;width:210px;height:210px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+.ring div{width:170px;height:170px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font:700 3rem Fraunces,serif}
+.ring small{display:block;font:400 .9rem Outfit;color:var(--mut)}
+.res h2{font-size:2rem;margin-bottom:6px}
+.res p{color:var(--mut)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.rev{text-align:left;margin-top:10px;display:grid;gap:10px}
+.rev div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);line-height:1.5;font-size:.95rem}
+.rev b{color:var(--amb)}.rev em{color:var(--ok);font-style:normal}.rev s{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section class="screen on" id="cover"><div class="wrap cover">
+  <span class="badge">Pharmaceutics · Disperse Systems</span>
+  <h1>Dosage Form</h1>
+  <h2>Quiz on Lecture 5</h2>
+  <p>Colloids: classification, preparation, purification, micelles and surfactants.</p>
+  <div class="facts"><div><b>30</b>Questions</div><div><b>4</b>Options each</div><div><b>Instant</b>Feedback</div></div>
+  <button class="btn" id="start">Start quiz</button>
+</div></section>
+
+<section class="screen" id="quiz"><div class="wrap">
+  <div class="top"><span id="pos"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="qc">
+    <div class="qn" id="qn"></div>
+    <div class="qt" id="qt"></div>
+    <div class="opts" id="opts"></div>
+    <div class="why" id="why"></div>
+    <div class="nav"><button class="btn" id="next" style="display:none">Next question</button></div>
+  </div>
+</div></section>
+
+<section class="screen" id="result"><div class="wrap res">
+  <div class="ring" id="ring"><div><span id="pct"></span></div></div>
+  <h2 id="rt"></h2><p id="rs"></p>
+  <div class="row"><button class="btn" id="again">Try again</button><button class="btn ghost" id="revb">Review answers</button></div>
+  <div class="rev" id="rev" style="display:none"></div>
+</div></section>
+
+<script>
+// [question, [A,B,C,D], correct index, explanation]
+const Q=[
+["What is the defined particle size range for the dispersed phase of a colloidal system?",["Less than 0.1 nm","1 nm to 1 µm","10 µm to 100 µm","Greater than 1 mm"],1,"Colloids span 1 nm (10⁻⁹ m) to 1 µm (10⁻⁶ m); larger is a coarse dispersion."],
+["How do colloidal particles behave in standard filtration and semipermeable membrane separation?",["Retained by filter paper, pass through semipermeable membranes","Pass through both","Retained by both","Pass through filter paper, retained by semipermeable membranes"],3,"They pass ordinary filter paper but not semipermeable membranes."],
+["Colloidal particles cannot be resolved by an ordinary light microscope. Which instrument detects them?",["Phase-contrast microscope","Polarizing light microscope","Ultramicroscope","Bright-field compound microscope"],2,"Only the ultramicroscope can detect colloidal particles."],
+["How is a colloidal system of a liquid dispersed in a gas categorized?",["Liquid aerosol (fog, mist)","Solid aerosol (smoke)","Foam (whipped cream)","Emulsion (milk)"],0,"Liquid in gas = liquid aerosol, e.g. fog and mist."],
+["What is a system of a solid phase dispersed in a liquid continuous phase called?",["Solid emulsion","Sol (or suspension)","Solid foam","Liquid aerosol"],1,"Solid in liquid is a sol or suspension."],
+["Butter and cheese are classified as which disperse systems?",["Solid sols (solid in solid)","Foams (gas in liquid)","Slurries (liquid in gas)","Solid emulsions (liquid in solid)"],3,"Liquid dispersed in a solid = solid emulsion."],
+["What is the primary advantage of colloidal silver chloride over ionic silver salts?",["Eliminates the need for cosolvents in syrups","Oxidizes spontaneously into a volatile gas","Effective germicide without tissue irritation","Raises the dielectric constant of plasma above 100"],2,"It is germicidal without the tissue irritation of ionic silver."],
+["Which semipermeable membrane materials are routinely used in dialysis?",["Collodion or cellophane","Pyroxylin or colophony resin","Nylon 6,6 or PTFE","PVC or silicone rubber"],0,"Dialysis membranes are made of collodion or cellophane."],
+["During dialysis, which species diffuse out of the colloidal dispersion across the membrane?",["Proteins, starch and cellulose","Suspended microcrystalline drug particles","Gold, silver and platinum colloids","Small molecules and ions such as urea, glucose and NaCl"],3,"Small molecules and ions pass through; colloidal particles are retained."],
+["How is ultrafiltration driven?",["Ultrasonic frequencies above 20,000 Hz","Negative (suction) or positive pressure across a dialysis membrane","Heating to evaporate volatile solvents","Electric arc between submerged electrodes"],1,"Pressure or suction forces the medium through the membrane."],
+["Which group forms lyophilic (hydrophilic) sols simply on dissolving in water?",["Rubber, polystyrene, celluloid","Gold, silver, arsenous sulfide","Gelatin, acacia, insulin, albumin","Cresol, chloroxylenol, terpineol"],2,"Gelatin, acacia, insulin and albumin form hydrophilic sols."],
+["Which pair forms lyophilic (lipophilic) colloids in non-aqueous organic solvents?",["Rubber and polystyrene","Acacia and gelatin","Insulin and albumin","Silver iodide and sulfur"],0,"Rubber and polystyrene disperse in organic solvents."],
+["How is a lyophilic sol of celluloid (nitrocellulose) prepared?",["Grinding with sodium lauryl sulfate in water","Electric arc in ice water","Boiling in concentrated HCl","Dissolving it in amyl acetate"],3,"Celluloid dissolves in amyl acetate to give a lyophilic sol."],
+["Why do lyophilic colloids differ from lyophobic ones in stability and ease of preparation?",["They lack an electrical double layer","They have a protective solvent sheath from strong affinity for the medium","Lyophobic colloids are thermodynamically stable and reversible","They always precipitate irreversibly"],1,"The solvent sheath makes them stable and easy to form by dissolution."],
+["Which group is made exclusively of inorganic materials forming lyophobic colloids in water?",["Acacia, gelatin, insulin","Polysorbates, betaines, Brij","Gold, silver, sulfur, arsenous sulfide, silver iodide","Methylprednisolone, paracetamol, aspirin"],2,"Lyophobic sols in water are typically inorganic particles."],
+["What are the stability and precipitation characteristics of lyophobic colloids?",["Thermodynamically unstable; precipitation is irreversible","Thermodynamically stable; precipitation easily reversed","Thermodynamically stable; rapid sublimation","Infinitely stable with zero surface free energy"],0,"Lyophobic colloids are thermodynamically unstable and precipitate irreversibly."],
+["What minimum frequency must ultrasonic equipment generate to reduce coarse particles to colloidal size?",["100 Hz","500–1,000 Hz","5,000 Hz","In excess of 20,000 Hz"],3,"High-intensity generators above 20,000 cycles per second are used."],
+["Which equipment shears coarse material between two rapidly rotating steel discs?",["Fluidized bed dryer","Colloid mill","Rotary tablet press","Steam autoclave"],1,"This is the colloid mill."],
+["Bredig's arc method is used mainly to prepare colloidal solutions of which materials?",["Hydrophilic gums (acacia, tragacanth)","Synthetic polymers (polystyrene)","Metals such as gold, silver, platinum","Glycerol and propylene glycol"],2,"The electric arc method suits metals."],
+["What happens during Bredig's arc method?",["Arc heat vaporizes the metal electrodes and vapor condenses in the liquid into colloidal particles","Electrodes react with water to release hydrogen","Current oxidizes a non-polar solvent into a surfactant sheath","Electrodes dissolve by acid hydrolysis into salts"],0,"Vaporize, then condense into colloidal particles."],
+["What initial condition do condensation methods require before sub-colloidal particles aggregate?",["Complete evaporation of the continuous phase","Excess strong acid to pH below 1","Cooling to absolute zero","High supersaturation followed by nucleus formation"],3,"High supersaturation, then nucleation."],
+["How can a colloidal sulfur sol be made by solvent change?",["Dissolve sulfur in water with sodium lauryl sulfate","Dissolve sulfur in alcohol and pour into excess water","Grind sulfur with sucrose in a colloid mill","Ultrasonicate an aqueous sulfur suspension"],1,"The alcoholic solution is supersaturated on pouring into water."],
+["Which reaction is a classic condensation method for a colloidal sulfur sol?",["Oxidation of hydrogen sulfide (H₂S)","Esterification of pivalic acid","Reduction of gold chloride with formaldehyde","Hydrolysis of chloramphenicol sodium succinate"],0,"Oxidizing H₂S yields sulfur atoms that condense into a sol."],
+["What are the typical aggregation number and diameter of a micelle?",["50 or more monomers, about 50 Å (5 nm)","Exactly 2 monomers, 1 µm","Over 1,000,000 monomers, 100 µm","5–10 monomers, 0.1 nm"],0,"Micelles hold 50 or more monomers and measure about 50 Å."],
+["What is the concentration at which surfactant monomers begin to form micelles?",["Hydrophilic-Lipophilic Balance (HLB)","Isoelectric point (pI)","Dielectric constant threshold","Critical Micelle Concentration (CMC)"],3,"That threshold is the CMC."],
+["How does micelle shape change as surfactant concentration rises well above the CMC?",["Spherical micelles precipitate irreversibly","Spherical near the CMC; laminar micelles form at higher concentrations","Spherical micelles become hollow gas vesicles","Micelles disassemble into monomers"],1,"Laminar micelles appear at higher concentrations, in equilibrium with spherical ones."],
+["Which compound is an anionic amphiphilic surfactant?",["Cetyl trimethyl ammonium bromide","Polyoxyethylene lauryl ether (Brij)","Sodium lauryl sulfate","Dimethyl dodecyl amino propane sulfonate"],2,"Sodium lauryl sulfate carries a negative charge."],
+["Which compound is a cationic amphiphilic surfactant?",["Cetyl trimethyl ammonium bromide (cetrimide)","Sodium lauryl sulfate","Polysorbate 80","Acacia gum"],0,"Cetrimide is a quaternary ammonium cation."],
+["Brij and the Tweens belong to which surfactant class?",["Anionic","Cationic","Ampholytic","Non-ionic"],3,"Polyoxyethylene ethers and polysorbates are non-ionic."],
+["How is dimethyl dodecyl amino propane sulfonate classified?",["Anionic","Ampholytic (amphoteric)","Cationic","Non-ionic"],1,"Betaines carry both positive and negative groups."]
+];
+const $=id=>document.getElementById(id),L="ABCD";
+let i=0,score=0,ans=[],locked=false;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function start(){i=0;score=0;ans=[];show('quiz');render()}
+function render(){
+  const [q,o,c]=Q[i];locked=false;
+  $('pos').textContent=`Question ${i+1} of ${Q.length}`;$('sc').textContent=`Score ${score}`;
+  $('pb').style.width=(i/Q.length*100)+'%';
+  $('qn').textContent=`Question ${i+1}`;$('qt').textContent=q;
+  $('opts').innerHTML='';
+  o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="k">${L[k]}</span><span></span>`;b.lastChild.textContent=t;b.onclick=()=>pick(k);$('opts').appendChild(b)});
+  $('why').className='why';$('next').style.display='none';
+}
+function pick(k){
+  if(locked)return;locked=true;
+  const [,,c,w]=Q[i];ans[i]=k;if(k===c)score++;
+  [...$('opts').children].forEach((b,n)=>{b.disabled=true;if(n===c)b.classList.add('right');else if(n===k)b.classList.add('wrong');else b.classList.add('dim')});
+  $('why').textContent=(k===c?'Correct. ':'Not quite. ')+w;$('why').className='why on';
+  $('sc').textContent=`Score ${score}`;$('pb').style.width=((i+1)/Q.length*100)+'%';
+  $('next').textContent=i===Q.length-1?'See results':'Next question';$('next').style.display='';$('next').focus();
+}
+function next(){if(!locked)return;i++;i<Q.length?render():finish()}
+function finish(){
+  const p=Math.round(score/Q.length*100);show('result');
+  $('pct').innerHTML=`${score}/${Q.length}<small>${p}%</small>`;
+  $('ring').style.setProperty('--p',p);
+  $('rt').textContent=p>=90?'Outstanding!':p>=75?'Great work':p>=50?'Good start':'Keep studying';
+  $('rs').textContent=p>=75?'You have a strong grasp of colloids.':'Review the missed questions below and try again.';
+  const miss=Q.map((q,n)=>[q,n]).filter(([q,n])=>ans[n]!==q[2]);
+  $('rev').innerHTML=miss.length?'':'<div>Perfect score: nothing to review.</div>';
+  miss.forEach(([q,n])=>{const d=document.createElement('div');d.innerHTML=`<b>Q${n+1}.</b> <span></span><br><s></s><br><em></em>`;
+    const [a,s,e]=d.querySelectorAll('span,s,em');a.textContent=q[0];s.textContent='Your answer: '+L[ans[n]]+') '+q[1][ans[n]];e.textContent='Correct: '+L[q[2]]+') '+q[1][q[2]];$('rev').appendChild(d)});
+  $('rev').style.display='none';
+}
+$('start').onclick=start;$('next').onclick=next;$('again').onclick=start;
+$('revb').onclick=()=>{const r=$('rev');r.style.display=r.style.display==='none'?'grid':'none'};
+addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('on'))return;
+  const k=L.indexOf(e.key.toUpperCase());
+  if(e.key.length===1&&k>-1)pick(k);else if(e.key==='Enter'&&locked){e.preventDefault();next()}
+});
+// drifting colloid particles
+(()=>{
+  const c=$('fx'),x=c.getContext('2d');let W,H,P=[];
+  const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+  for(let n=0;n<70;n++)P.push({x:Math.random()*2e3,y:Math.random()*2e3,r:Math.random()*5+1,a:Math.random()*6.28,s:Math.random()*.35+.08,h:Math.random()<.2?40:172});
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function f(){
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{
+      if(!still){p.a+=(Math.random()-.5)*.25;p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a)*p.s-.05}
+      p.x=(p.x+W)%W;p.y=(p.y+H)%H;
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,`hsla(${p.h},90%,70%,.55)`);g.addColorStop(1,`hsla(${p.h},90%,60%,0)`);
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.28);x.fill();
+    });
+    if(!still)requestAnimationFrame(f);
+  })();
+})();
+</script>
+</body>
+</html>
